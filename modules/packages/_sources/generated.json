@@ -8,10 +8,10 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-dpQPtv8GDgmkDhqDX8nFzSThj90p5OeTgoUoIeCsAcI=",
+            "sha256": "sha256-c04zDjxsOsOseHtiEEf8SIl+kKHW+KChTXyylBmItJ4=",
             "type": "url",
-            "url": "https://github.com/home-operations/flate/releases/download/v0.8.0/flate_0.8.0_linux_amd64.tar.gz"
+            "url": "https://github.com/home-operations/flate/releases/download/v0.8.1/flate_0.8.1_linux_amd64.tar.gz"
         },
-        "version": "0.8.0"
+        "version": "0.8.1"
     }
 }
