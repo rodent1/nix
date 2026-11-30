@@ -70,7 +70,7 @@
 
         window_rule = [
           {
-            match.app_id = "^1[Pp]assword$";
+            match.app_id = "^com.onepassword.OnePassword$";
             default_floating = true;
             default_floating_size_px = {
               width = 1080;
