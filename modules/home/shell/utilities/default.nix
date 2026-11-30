@@ -20,6 +20,7 @@
           httpie
           jq
           killall
+          unstable.lefthook
           nfs-utils
           openssl
           ouch
