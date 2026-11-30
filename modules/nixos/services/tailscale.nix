@@ -3,7 +3,6 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     let
@@ -15,7 +14,6 @@
       config = lib.mkIf cfg.enable {
         services.tailscale = {
           enable = true;
-          package = pkgs.unstable.tailscale;
           openFirewall = true;
         };
       };

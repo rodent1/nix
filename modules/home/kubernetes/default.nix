@@ -22,16 +22,16 @@
         home.packages = with pkgs; [
           flate
           fluxcd
-          unstable.gum
-          unstable.helmfile
-          unstable.just
-          unstable.kubectl
+          gum
+          helmfile
           krew
           kubecolor
           kubernetes-helm
           kustomize
+          lefthook
           minijinja
           stern
+          unstable.kubectl
           unstable.talosctl
         ];
 

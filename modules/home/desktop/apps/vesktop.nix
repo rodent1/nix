@@ -1,10 +1,8 @@
 {
   internal.homeModules.desktop =
-    { pkgs, ... }:
     {
       programs.vesktop = {
         enable = true;
-        package = pkgs.unstable.vesktop;
       };
 
       # Host bundles place the Discord workspace on a monitor.

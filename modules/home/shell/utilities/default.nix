@@ -7,7 +7,7 @@
           age
           curl
           coreutils
-          unstable.devenv
+          devenv
           dig
           duf
           dust
@@ -20,7 +20,6 @@
           httpie
           jq
           killall
-          unstable.lefthook
           nfs-utils
           openssl
           ouch

@@ -128,6 +128,10 @@ in
               pulse.enable = true;
             };
 
+            # Desktop apps autostart through Umbriel's general.autostart, so
+            # XDG autostart entries would start them, and the keyring, twice.
+            # xserver.desktopManager.runXdgAutostartIfNone = false;
+
             xserver.xkb = {
               layout = "no";
               variant = "nodeadkeys";
@@ -135,7 +139,6 @@ in
 
             gvfs.enable = true;
             tumbler.enable = true;
-            tuned.enable = true;
             upower.enable = true;
           };
 

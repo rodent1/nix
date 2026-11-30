@@ -5,7 +5,7 @@
       home.file.".face".source = ./_assets/profile.jpg;
       home.packages = with pkgs; [
         ffmpegthumbnailer
-        unstable.waytator
+        waytator
       ];
 
       programs.umbriel.settings.window_rule = [

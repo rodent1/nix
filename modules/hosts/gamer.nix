@@ -61,7 +61,7 @@
             home.packages = with pkgs; [
               nvtopPackages.nvidia
               mangohud
-              unstable.rusty-path-of-building
+              rusty-path-of-building
             ];
 
             programs.noctalia.settings = {
