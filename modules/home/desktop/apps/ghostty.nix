@@ -14,7 +14,5 @@
         ];
       };
     };
-
-    catppuccin.ghostty.enable = true;
   };
 }

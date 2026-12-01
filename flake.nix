@@ -20,19 +20,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    app-manager = {
-      url = "github:kem-a/AppManager";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
-    catppuccin = {
-      url = "github:catppuccin/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixos-wsl = {
@@ -45,14 +35,24 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Prebuilt Rex releases; no stable channel is published yet.
-    rex = {
-      url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
+    app-manager = {
+      url = "github:kem-a/AppManager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    catppuccin = {
+      url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     luciole = {
       url = "github:noctalia-dev/luciole/cachix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

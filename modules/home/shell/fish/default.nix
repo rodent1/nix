@@ -54,8 +54,6 @@
           };
         };
 
-        catppuccin.fish.enable = true;
-
         programs.zoxide = {
           enable = true;
         };
