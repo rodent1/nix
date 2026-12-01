@@ -1,0 +1,7 @@
+# Run `lefthook install` once per clone to enable these hooks.
+pre-commit:
+  commands:
+    treefmt:
+      # Same formatter as `checks.treefmt`, so CI's formatting check cannot fail on committed files.
+      run: nix fmt -- {staged_files}
+      stage_fixed: true
