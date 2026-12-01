@@ -30,6 +30,7 @@
           kustomize
           lefthook
           minijinja
+          oxfmt
           stern
           unstable.kubectl
           unstable.talosctl
