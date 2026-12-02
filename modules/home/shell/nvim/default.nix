@@ -28,11 +28,14 @@
             luajitPackages.luarocks
             ripgrep
             stylua
+            trash-cli
             tree-sitter
             unzip
             xclip
           ];
         };
+
+        catppuccin.nvim.enable = false;
 
         home.file."${config.xdg.configHome}/nvim" = {
           source = ./_config/nvim;

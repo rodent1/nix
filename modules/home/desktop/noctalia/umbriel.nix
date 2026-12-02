@@ -1,35 +1,4 @@
 {
-  # Home Manager has no Umbriel module, so this declares the one option the
-  # desktop session merges into. It lives in the default bundle because host
-  # bundles set it under a desktop guard, which still needs the option declared.
-  internal.homeModules.default =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
-    let
-      cfg = config.programs.umbriel;
-      tomlFormat = pkgs.formats.toml { };
-    in
-    {
-      options.programs.umbriel = {
-        enable = lib.mkEnableOption "the Umbriel configuration file";
-
-        settings = lib.mkOption {
-          inherit (tomlFormat) type;
-          default = { };
-          description = "Configuration written to {file}`$XDG_CONFIG_HOME/umbriel/config.toml`.";
-        };
-      };
-
-      config = lib.mkIf cfg.enable {
-        xdg.configFile."umbriel/config.toml".source =
-          tomlFormat.generate "umbriel-config.toml" cfg.settings;
-      };
-    };
-
   internal.homeModules.desktop =
     { config, osConfig, ... }:
     {
