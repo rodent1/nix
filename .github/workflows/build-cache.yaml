@@ -42,12 +42,12 @@ jobs:
       - uses: DeterminateSystems/magic-nix-cache-action@565684385bcd71bad329742eefe8d12f2e765b39 # v13
       - name: Configure Cachix
         if: github.event_name == 'pull_request'
-        uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
         with:
           name: ${{ vars.CACHIX_CACHE_NAME }}
       - name: Configure and publish to Cachix
         if: github.event_name == 'push'
-        uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
         with:
           name: ${{ vars.CACHIX_CACHE_NAME }}
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
@@ -70,12 +70,12 @@ jobs:
       - uses: DeterminateSystems/magic-nix-cache-action@565684385bcd71bad329742eefe8d12f2e765b39 # v13
       - name: Configure Cachix
         if: github.event_name == 'pull_request'
-        uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
         with:
           name: ${{ vars.CACHIX_CACHE_NAME }}
       - name: Configure and publish to Cachix
         if: github.event_name == 'push'
-        uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
         with:
           name: ${{ vars.CACHIX_CACHE_NAME }}
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
