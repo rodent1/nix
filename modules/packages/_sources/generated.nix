@@ -8,10 +8,10 @@
 {
   flate = {
     pname = "flate";
-    version = "0.8.1";
+    version = "0.8.2";
     src = fetchurl {
-      url = "https://github.com/home-operations/flate/releases/download/v0.8.1/flate_0.8.1_linux_amd64.tar.gz";
-      sha256 = "sha256-c04zDjxsOsOseHtiEEf8SIl+kKHW+KChTXyylBmItJ4=";
+      url = "https://github.com/home-operations/flate/releases/download/v0.8.2/flate_0.8.2_linux_amd64.tar.gz";
+      sha256 = "sha256-BKzn6uOn9O07NjbOCK619RRoZkdlAQBcgg773gZW8qE=";
     };
   };
 }
