@@ -2,12 +2,12 @@
 
 # ❄️ My Nix Flake Repository 🚧
 
-This repo contains my complete system configuration for a declarative, reproducible, and minimal NixOS setup — tailored for daily development, Kubernetes home-ops, WSL2 integration, and soothing Catppuccin-based fish shell theming.
+This repo contains my complete system configuration for a declarative, reproducible, and minimal NixOS setup — tailored for daily development, Kubernetes home-ops, WSL2 integration and fish shell.
 
 ## ✨ Features
 
 - ❄️ **Nix flakes**: Modular, composable, version-locked
-- 🐟 **Fish shell**: Minimal `fish` shell setup with soothing `Catppuccin` colours and a `Starship` prompt.
+- 🐟 **Fish shell**: Minimal `fish` shell setup and a `Starship` prompt.
 - 🔐 **Secrets management**: Secrets encrypted and managed with `opnix`
 - 🧰 **WSL2-friendly**: Tested extensively in Windows Subsystem for Linux
 - 🧪 **Development modules**: Streamlined development environments for multiple languages and tools

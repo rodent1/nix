@@ -5,8 +5,6 @@
         enable = true;
       };
 
-      catppuccin.vesktop.enable = false;
-
       # Host bundles place the Discord workspace on a monitor.
       programs.umbriel.settings = {
         general.autostart = [ "vesktop" ];

@@ -7,7 +7,6 @@
 }:
 let
   sharedHomeModules = [
-    inputs.catppuccin.homeModules.catppuccin
     inputs.luciole.homeModules.default
     inputs.nix-index-database.homeModules.nix-index
     inputs.opnix.homeManagerModules.default
@@ -27,7 +26,6 @@ let
             nixpkgs.hostPlatform = system;
             networking.hostName = lib.mkDefault hostname;
           }
-          inputs.catppuccin.nixosModules.catppuccin
           inputs.home-manager.nixosModules.home-manager
           inputs.nix-index-database.nixosModules.nix-index
           # Inert until a host sets wsl.enable; imported everywhere so the option always exists.

@@ -35,8 +35,6 @@
           ];
         };
 
-        catppuccin.nvim.enable = false;
-
         home.file."${config.xdg.configHome}/nvim" = {
           source = ./_config/nvim;
           recursive = true;

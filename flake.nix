@@ -44,11 +44,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    catppuccin = {
-      url = "github:catppuccin/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     luciole = {
       url = "github:noctalia-dev/luciole/cachix";
       inputs.nixpkgs.follows = "nixpkgs";
