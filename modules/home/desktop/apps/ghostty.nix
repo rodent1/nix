@@ -7,6 +7,7 @@
       settings = {
         confirm-close-surface = false;
         link-url = true;
+        theme = "Dracula+ High Contrast";
         window-decoration = "client";
 
         keybind = [
