@@ -115,11 +115,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796681204,
-        "narHash": "sha256-RBgMJsKVgLMOceNms4WUGgQB47YEMdi8NThHlPMmOuI=",
+        "lastModified": 1796689080,
+        "narHash": "sha256-R6hDfVscO5Xq5LwIvIVobG9sSa/mND2stH52kxKLCZU=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "e0f22143707335382b4997dc322021e0d6530301",
+        "rev": "f8b52aac52ff87ce2cefe40c0870d4057a8764c1",
         "type": "github"
       },
       "original": {
@@ -258,10 +258,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1796424617,
-        "narHash": "sha256-2clKKDc1YmU3hYbQj49fTWEk+2gxCmMIo+T5mhurlhI=",
+        "lastModified": 1796685015,
+        "narHash": "sha256-PfLZ6K96cigrpxNl8zm9z2BY66Ww+g8igcsvqk9F16s=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.0.2-preview.1.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.0.2-preview.2.tar.gz"
       },
       "original": {
         "type": "tarball",
