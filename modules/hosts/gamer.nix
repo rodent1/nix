@@ -109,7 +109,7 @@
               workspace = [
                 {
                   name = "Discord";
-                  output = "DP-3";
+                  home_output = "DP-3";
                   layout.gap = 0;
                 }
               ];

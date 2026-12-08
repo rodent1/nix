@@ -6,8 +6,8 @@
 
       workspaceBinds = lib.mergeAttrsList (
         map (i: {
-          "Mod+${i}" = "workspace-switch ${i}";
-          "Mod+Shift+${i}" = "window-move-to-workspace ${i}";
+          "Mod+${i}" = "workspace-switch --index ${i}";
+          "Mod+Shift+${i}" = "window-move-to-workspace --index ${i}";
         }) (map toString (lib.range 1 9))
       );
     in
