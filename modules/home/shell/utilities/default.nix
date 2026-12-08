@@ -30,6 +30,7 @@
           tree
           unzip
           wget
+          witr
           yamlfmt
           yq-go
         ];
