@@ -4,6 +4,15 @@
     let
       ipc = "noctalia msg ";
 
+      once = action: {
+        inherit action;
+        repeat = false;
+      };
+      whenLocked = action: {
+        inherit action;
+        allow_when_locked = true;
+      };
+
       workspaceBinds = lib.mergeAttrsList (
         map (i: {
           "Mod+${i}" = "workspace-switch --index ${i}";
@@ -12,66 +21,78 @@
       );
     in
     {
-      # Binds match the unshifted key, so Mod+Shift+1 works on the Norwegian
-      # layout. Mod+left-drag moves and Mod+right-drag resizes windows, and a
-      # three-finger swipe changes workspace, without binds.
-      programs.umbriel.settings.keybinds =
-        # Umbriel binds repeat while held unless told otherwise.
-        lib.mapAttrs
-          (_: action: {
-            inherit action;
-            repeat = false;
-          })
-          (
-            {
-              # Application launchers
-              "Mod+Space" = "spawn ${ipc}panel-toggle launcher";
-              "Mod+Return" = "spawn ghostty";
-              "Mod+B" = "spawn firefox";
-              "Mod+Ctrl+B" = "spawn firefox --private-window";
-              "Mod+E" = "spawn luciole";
-              "Mod+Shift+S" = "spawn waytator --screenshot";
-
-              # Window management
-              "Mod+Q" = "window-close";
-              "Mod+F" = "window-toggle-floating";
-              "Mod+M" = "window-toggle-maximize";
-              "Mod+Left" = "window-focus-left";
-              "Mod+Right" = "window-focus-right";
-              "Mod+Up" = "window-focus-up";
-              "Mod+Down" = "window-focus-down";
-              "Mod+Ctrl+Left" = "window-move-left";
-              "Mod+Ctrl+Right" = "window-move-right";
-              "Mod+Ctrl+Up" = "window-move-up";
-              "Mod+Ctrl+Down" = "window-move-down";
-
-              # Workspace management
-              "Mod+WheelDown" = "workspace-previous";
-              "Mod+WheelUp" = "workspace-next";
-
-              # Lock screen
-              "Mod+L" = "spawn ${ipc}session lock";
-
-              "Mod+N" = "spawn ${ipc}nightlight-force-toggle";
-
-              # Noctalia panels
-              "Mod+S" = "spawn ${ipc}panel-toggle control-center";
-              "Mod+Comma" = "spawn ${ipc}settings-toggle";
-              "Alt+Tab" = "spawn ${ipc}window-switcher";
-            }
-            // workspaceBinds
-          )
-        # Media keys stay available on the lock screen, and volume and
-        # brightness keep stepping while held.
-        // lib.mapAttrs (_: bind: bind // { allow_when_locked = true; }) {
-          "XF86AudioRaiseVolume".action = "spawn ${ipc}volume-up";
-          "XF86AudioLowerVolume".action = "spawn ${ipc}volume-down";
-          "XF86AudioMute" = {
-            action = "spawn ${ipc}volume-mute";
-            repeat = false;
-          };
-          "XF86MonBrightnessUp".action = "spawn ${ipc}brightness-up";
-          "XF86MonBrightnessDown".action = "spawn ${ipc}brightness-down";
+      programs.umbriel.settings.keybinds = {
+        # Applications and session
+        "Mod+Return" = once "spawn ghostty";
+        "Mod" = "spawn ${ipc}panel-toggle launcher";
+        "Mod+Q" = once "window-close";
+        "Mod+Escape" = "session-quit";
+        "Mod+Shift+Escape" = once "shortcuts-inhibit-toggle" // {
+          allow_when_inhibited = true;
         };
+
+        # Media, volume and brightness keys
+        "XF86AudioRaiseVolume" = whenLocked "spawn ${ipc}volume-up";
+        "XF86AudioLowerVolume" = whenLocked "spawn ${ipc}volume-down";
+        "XF86AudioMute" = whenLocked "spawn ${ipc}volume-mute" // {
+          repeat = false;
+        };
+        "XF86AudioPlay" = whenLocked "spawn ${ipc}media toggle" // {
+          repeat = false;
+        };
+        "XF86AudioNext" = whenLocked "spawn ${ipc}media next";
+        "XF86AudioPrev" = whenLocked "spawn ${ipc}media previous";
+        "XF86MonBrightnessUp" = whenLocked "spawn ${ipc}brightness-up";
+        "XF86MonBrightnessDown" = whenLocked "spawn ${ipc}brightness-down";
+
+        # Focus and movement
+        "Mod+Left" = "window-focus-left";
+        "Mod+Down" = "window-focus-down";
+        "Mod+Up" = "window-focus-up";
+        "Mod+Right" = "window-focus-right";
+        "Mod+H" = "window-focus-left";
+        "Mod+J" = "window-focus-down";
+        "Mod+K" = "window-focus-up";
+        "Mod+L" = "window-focus-right";
+        "Mod+F1" = "window-focus-next";
+        "Mod+Shift+Left" = "column-move-left";
+        "Mod+Shift+Down" = "window-move-down";
+        "Mod+Shift+Up" = "window-move-up";
+        "Mod+Shift+Right" = "column-move-right";
+
+        # Window state and layout
+        "Mod+T" = once "window-toggle-floating";
+        "Mod+Shift+T" = once "window-focus-switch-floating";
+        "Mod+P" = once "window-toggle-pinned";
+        "Mod+M" = once "window-toggle-maximize-to-edges";
+        "Mod+F" = once "window-toggle-fullscreen";
+        "Mod+Ctrl+F" = once "window-toggle-maximize";
+        "Mod+Alt+F" = once "window-toggle-windowed-fullscreen";
+        "Mod+R" = "window-cycle-primary-extent";
+        "Mod+Shift+R" = "window-cycle-primary-extent-back";
+        "Mod+Minus" = "window-modify-primary-extent -0.02";
+        "Mod+Equal" = "window-modify-primary-extent +0.02";
+        "Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02";
+        "Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02";
+        "Mod+Comma" = "window-consume-left";
+        "Mod+Period" = "window-consume-right";
+        "Mod+Ctrl+Comma" = "window-consume-from-left";
+        "Mod+Ctrl+Period" = "window-consume-from-right";
+        "Mod+W" = once "column-toggle-tabbed";
+        "Mod+Alt+Right" = "column-focus-tab-next";
+        "Mod+Alt+Left" = "column-focus-tab-previous";
+        "Mod+WheelUp" = "window-focus-left";
+        "Mod+WheelDown" = "window-focus-right";
+        "Mod+Ctrl+WheelUp" = "zoom-in";
+        "Mod+Ctrl+WheelDown" = "zoom-out";
+        "Mod+O" = once "overview-toggle";
+
+        # Scratchpad
+        "Mod+Shift+Space" = once "window-move-to-scratchpad";
+        "Mod+Space" = "scratchpad-toggle";
+        "Mod+Ctrl+Space" = once "window-restore-from-scratchpad";
+        "Mod+Tab" = "scratchpad-focus-next";
+      }
+      // workspaceBinds;
     };
 }

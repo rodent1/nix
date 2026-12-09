@@ -6,44 +6,13 @@
         enable = true;
 
         settings = {
-          general = {
-            autostart = [ "noctalia" ];
-            focus_on_activate = true;
-          };
-
-          layout = {
-            mode = "dwindle";
-            gap = 4;
-            dwindle.preserve_split = true;
-          };
-
-          appearance = {
-            corner_radius = 8;
-            border_width = 1;
-
-            shadow = {
-              enabled = true;
-              softness = 4;
-              offset_x = 0;
-              offset_y = 0;
-            };
-
-            blur = {
-              enabled = true;
-              radius = 3;
-              passes = 2;
-            };
-          };
-
-          colors.shadow = "#1A1A1AEE";
+          appearance.blur.radius = 3;
 
           input = {
             keyboard = {
               inherit (osConfig.services.xserver.xkb) layout variant;
+              numlock_toggle = true;
             };
-
-            touchpad.natural_scroll = true;
-            focus.follows_mouse = "sloppy";
 
             cursor = {
               theme = config.home.pointerCursor.name;
@@ -51,8 +20,22 @@
             };
           };
 
+          layout = {
+            extent_presets = [
+              0.333
+              0.5
+              0.667
+            ];
+            scrolling.default_extent_fraction = 0.5;
+          };
+
+          hot_corners.top_left = {
+            enabled = true;
+            delay_ms = 500;
+            action = "overview-open";
+          };
+
           window_rule = [
-            # Umbriel only blurs translucent windows that opt in.
             { blur = true; }
             {
               match.app_id = "^dev\\.noctalia\\.UmbrielSharePicker$";
@@ -61,6 +44,34 @@
                 width = 800;
                 height = 600;
               };
+            }
+            {
+              match.app_id = "^dev\\.noctalia\\.UmbrielShortcuts$";
+              default_floating = true;
+              default_floating_size_px = {
+                width = 940;
+                height = 640;
+              };
+            }
+            {
+              match.title = "^(Picture-in-Picture|Picture in picture)$";
+              default_floating = true;
+              default_maximize = false;
+              default_position = {
+                x = 20;
+                y = 20;
+                anchor = "bottom_right";
+              };
+            }
+            {
+              match.title = "^notificationtoasts_.+_desktop";
+              default_position = {
+                x = 0;
+                y = 0;
+                anchor = "bottom_right";
+              };
+              default_focused = false;
+              default_pinned = true;
             }
           ];
         };
