@@ -25,6 +25,9 @@
         # Applications and session
         "Mod+Return" = once "spawn ghostty";
         "Mod" = "spawn ${ipc}panel-toggle launcher";
+        "Mod+B" = "spawn google-chrome";
+        "Mod+Ctrl+B" = "spawn google-chrome --incognito";
+        "Mod+E" = "spawn luciole";
         "Mod+Q" = once "window-close";
         "Mod+Escape" = "session-quit";
         "Mod+Shift+Escape" = once "shortcuts-inhibit-toggle" // {
