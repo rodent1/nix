@@ -28,7 +28,6 @@
           kubecolor
           kubernetes-helm
           kustomize
-          lefthook
           minijinja
           oxfmt
           stern
