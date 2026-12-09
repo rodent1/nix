@@ -25,7 +25,6 @@
       gtk.enable = true;
 
       home.packages = with pkgs; [
-        file-roller
         gnome-calculator
         gnome-text-editor
         loupe
