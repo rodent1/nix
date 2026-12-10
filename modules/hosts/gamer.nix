@@ -119,6 +119,7 @@
                 # goes undecorated.
                 {
                   match.app_id = "^vesktop$";
+                  default_maximize_to_edges = true;
                   corner_radius = 0;
                   border_width = 0;
                   shadow = false;

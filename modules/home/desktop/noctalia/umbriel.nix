@@ -31,6 +31,10 @@
               numlock_toggle = true;
             };
 
+            touchpad = {
+              natural_scroll = true;
+            };
+
             cursor = {
               theme = config.home.pointerCursor.name;
               inherit (config.home.pointerCursor) size;
@@ -42,8 +46,10 @@
               0.333
               0.5
               0.667
+              1.0
             ];
-            scrolling.default_extent_fraction = 0.5;
+            # New columns open at full width, inside the gaps and with borders.
+            scrolling.default_extent_fraction = 1.0;
           };
 
           hot_corners.top_left = {
