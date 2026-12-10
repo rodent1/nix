@@ -24,6 +24,10 @@
       url = "github:noctalia-dev/umbriel/cachix";
     };
 
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/cachix";
+    };
+
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";

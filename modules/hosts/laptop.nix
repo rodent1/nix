@@ -35,7 +35,6 @@
 
           services.automatic-timezoned.enable = true;
           hardware.bluetooth.enable = true;
-          services.fprintd.enable = true;
           services.tailscale.useRoutingFeatures = "client";
 
           modules = {
@@ -63,10 +62,8 @@
             };
 
             programs.umbriel.settings = {
-              # Horizontal workspaces keep the three-finger swipe sideways.
               output.eDP-1 = {
                 scale = 1.5;
-                workspace_axis = "horizontal";
               };
 
               workspace = [ { name = "Discord"; } ];

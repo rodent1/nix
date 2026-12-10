@@ -102,6 +102,9 @@ in
             displayManager = {
               noctalia-greeter = {
                 enable = true;
+                # Let Noctalia sync its appearance and monitor layout to the
+                # greeter without an administrator prompt.
+                passwordlessSyncUsers = [ "stianrs" ];
                 settings = {
                   session.default = "Umbriel";
                   user.default = "stianrs";
@@ -112,8 +115,7 @@ in
                   };
 
                   keyboard = {
-                    layout = "no";
-                    variant = "nodeadkeys";
+                    inherit (config.services.xserver.xkb) layout variant;
                   };
 
                   idle.timeout = 300;
