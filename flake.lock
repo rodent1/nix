@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796897695,
-        "narHash": "sha256-bZOr9WqFkOQdEVQX9XA7/uy+dUX0Uz4LPw6G2zSfD3U=",
+        "lastModified": 1796937127,
+        "narHash": "sha256-loFlEEPIJRgYMGXJ5VEqDug7QyMoT9DHtB9CGK6tjNc=",
         "owner": "kem-a",
         "repo": "AppManager",
-        "rev": "cb32eb4e7bc67e0c6ebec207192f38757b48195c",
+        "rev": "708ca1a5674a4fb61beb9a7b211237225898435c",
         "type": "github"
       },
       "original": {
@@ -290,10 +290,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1796685015,
-        "narHash": "sha256-PfLZ6K96cigrpxNl8zm9z2BY66Ww+g8igcsvqk9F16s=",
+        "lastModified": 1796935506,
+        "narHash": "sha256-M6RANj+VTNUV5P/5BIFDahdx171w+xE950YdiRdEGyg=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.0.2-preview.2.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.0.2-preview.3.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -359,11 +359,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1796922093,
-        "narHash": "sha256-0Al46NBfT9fexjKhBxHbWwbvZBmzj6MI+LBVO/jQ11c=",
+        "lastModified": 1796929616,
+        "narHash": "sha256-d4VIivVLazlvGeDl6EdH6lpM0u5bfW67xCUyDxoqfjI=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "3952b45b9a959150d2932bc098b3e98f3e800e2f",
+        "rev": "e7455184b6ea4bc13fa10360d49672580de75218",
         "type": "github"
       },
       "original": {
