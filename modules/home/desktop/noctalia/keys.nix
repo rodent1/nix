@@ -89,6 +89,7 @@
         "Mod+Ctrl+WheelUp" = "zoom-in";
         "Mod+Ctrl+WheelDown" = "zoom-out";
         "Mod+O" = once "overview-toggle";
+        "Mod+C" = once "cheatsheet-toggle";
 
         # Scratchpad
         "Mod+Shift+Space" = once "window-move-to-scratchpad";
