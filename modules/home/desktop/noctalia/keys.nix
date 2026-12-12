@@ -49,6 +49,8 @@
         "XF86MonBrightnessDown" = whenLocked "spawn ${ipc}brightness-down";
 
         # Focus and movement
+        "Alt+Tab" = "spawn ${ipc}window-switcher hold all";
+        "Alt+Shift+Tab" = "spawn ${ipc}window-switcher hold all reverse";
         "Mod+Left" = "window-focus-left";
         "Mod+Down" = "window-focus-down";
         "Mod+Up" = "window-focus-up";
@@ -67,14 +69,12 @@
         "Mod+T" = once "window-toggle-floating";
         "Mod+Shift+T" = once "window-focus-switch-floating";
         "Mod+P" = once "window-toggle-pinned";
-        "Mod+M" = once "window-toggle-maximize-to-edges";
+        "Mod+M" = once "window-toggle-maximize";
         "Mod+F" = once "window-toggle-fullscreen";
-        "Mod+Ctrl+F" = once "window-toggle-maximize";
-        "Mod+Alt+F" = once "window-toggle-windowed-fullscreen";
         "Mod+R" = "window-cycle-primary-extent";
         "Mod+Shift+R" = "window-cycle-primary-extent-back";
         "Mod+Minus" = "window-modify-primary-extent -0.02";
-        "Mod+Equal" = "window-modify-primary-extent +0.02";
+        "Mod+Plus" = "window-modify-primary-extent +0.02";
         "Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02";
         "Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02";
         "Mod+Comma" = "window-consume-left";
@@ -84,8 +84,8 @@
         "Mod+W" = once "column-toggle-tabbed";
         "Mod+Alt+Right" = "column-focus-tab-next";
         "Mod+Alt+Left" = "column-focus-tab-previous";
-        "Mod+WheelUp" = "window-focus-left";
-        "Mod+WheelDown" = "window-focus-right";
+        "Mod+WheelUp" = "workspace-previous";
+        "Mod+WheelDown" = "workspace-next";
         "Mod+Ctrl+WheelUp" = "zoom-in";
         "Mod+Ctrl+WheelDown" = "zoom-out";
         "Mod+O" = once "overview-toggle";

@@ -63,6 +63,7 @@
 
             programs.umbriel.settings = {
               output.eDP-1 = {
+                workspace_axis = "horizontal";
                 scale = 1.5;
               };
 

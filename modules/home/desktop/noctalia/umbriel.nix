@@ -26,6 +26,8 @@
           };
 
           input = {
+            focus.follows_mouse = "sloppy";
+
             keyboard = {
               inherit (osConfig.services.xserver.xkb) layout variant;
               numlock_toggle = true;
@@ -42,6 +44,7 @@
           };
 
           layout = {
+            mode = "master";
             extent_presets = [
               0.333
               0.5

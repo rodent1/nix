@@ -77,6 +77,8 @@
 
             # Workspaces are per output. HDR stays off, its default.
             programs.umbriel.settings = {
+              general.xwayland_primary_output = "DP-1";
+
               output = {
                 DP-1 = {
                   mode = "2560x1440@165";
@@ -115,6 +117,14 @@
               ];
 
               window_rule = [
+                {
+                  match.app_id = "^steam_app_[0-9]+$";
+                  default_output = "DP-1";
+                }
+                {
+                  match.content_type = "game";
+                  default_output = "DP-1";
+                }
                 # Umbriel has no per-workspace decoration, so Discord itself
                 # goes undecorated.
                 {
