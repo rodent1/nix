@@ -3,16 +3,6 @@
     { pkgs, ... }:
     {
       home.file.".face".source = ./_assets/profile.jpg;
-      home.packages = with pkgs; [
-        ffmpegthumbnailer
-        waytator
-      ];
-
-      programs.umbriel.settings.window_rule = [
-        {
-          match.app_id = "^dev\\.faetalize\\.waytator$";
-          default_floating = true;
-        }
-      ];
+      home.packages = [ pkgs.ffmpegthumbnailer ];
     };
 }

@@ -1,5 +1,5 @@
 {
-  internal.homeModules.desktop = _: {
+  internal.homeModules.desktop = { config, ... }: {
     programs.noctalia.settings = {
       bar.default = {
         start = [
@@ -24,6 +24,8 @@
       };
 
       location.address = "Forsand Sandnes";
+
+      shell.screenshot.directory = "${config.home.homeDirectory}/Pictures/Screenshots";
 
       idle.behavior = {
         lock = {

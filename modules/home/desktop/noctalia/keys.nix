@@ -96,6 +96,9 @@
         "Mod+Space" = "scratchpad-toggle";
         "Mod+Ctrl+Space" = once "window-restore-from-scratchpad";
         "Mod+Tab" = "scratchpad-focus-next";
+
+        # Screenshots
+        "Mod+Shift+S" = once "spawn ${ipc}screenshot-region --annotate";
       }
       // workspaceBinds;
     };
