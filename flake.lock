@@ -248,11 +248,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797204951,
-        "narHash": "sha256-en2nHn95V1hvTOe1Cgjt92by1RdjA8U+9GTbYp8KdpQ=",
+        "lastModified": 1797208333,
+        "narHash": "sha256-FK4jmL4Rr6X3MXFu+R25hHUqDqwsTEHdtkDK5DgOnAU=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "babd3aef828b891b504069159133022ef169db84",
+        "rev": "52d3feb3c23dfba59987b092e1988f7305353785",
         "type": "github"
       },
       "original": {
