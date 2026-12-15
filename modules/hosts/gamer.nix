@@ -32,12 +32,14 @@
 
           services.xserver.videoDrivers = [ "nvidia" ];
 
-          programs.appimage = {
-            enable = true;
-            binfmt = true;
-          };
+          programs = {
+            appimage = {
+              enable = true;
+              binfmt = true;
+            };
 
-          programs.steam.enable = true;
+            steam.enable = true;
+          };
 
           services.tailscale = {
             useRoutingFeatures = "server";
@@ -59,9 +61,9 @@
 
           home-manager.users.stianrs = {
             home.packages = with pkgs; [
-              nvtopPackages.nvidia
               mangohud
-              rusty-path-of-building
+              nvtopPackages.nvidia
+              unstable.faugus-launcher
             ];
 
             programs.noctalia.settings = {
