@@ -4,6 +4,10 @@
       programs.worktrunk = {
         enable = true;
         enableFishIntegration = true;
+
+        settings = {
+          list.branches = true;
+        };
       };
     };
   };
