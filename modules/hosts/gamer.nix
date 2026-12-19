@@ -38,12 +38,7 @@
               binfmt = true;
             };
 
-            steam = {
-              enable = true;
-              extraCompatPackages = [
-                pkgs.proton-ge-bin
-              ];
-            };
+            steam.enable = true;
           };
 
           services.tailscale = {
@@ -127,7 +122,6 @@
                 {
                   match.app_id = "^steam_app_[0-9]+$";
                   default_output = "DP-1";
-                  confine_pointer = true;
                 }
                 {
                   match.content_type = "game";
