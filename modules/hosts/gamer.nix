@@ -119,9 +119,13 @@
               ];
 
               window_rule = [
+                # Proton names every game window steam_app_*: Steam appends the
+                # app id, Faugus Launcher a non-numeric id (steam_app_faugus…),
+                # under XWayland and native Wayland alike.
                 {
-                  match.app_id = "^steam_app_[0-9]+$";
+                  match.app_id = "^steam_app_";
                   default_output = "DP-1";
+                  confine_pointer = true;
                 }
                 {
                   match.content_type = "game";
