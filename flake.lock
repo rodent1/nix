@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797713059,
-        "narHash": "sha256-IJrmQT21YWr63BqOi4RtsSLI/VCFmjwLnBnvob/t+W4=",
+        "lastModified": 1797723910,
+        "narHash": "sha256-pzKyLq5C2MPrWYktdOpJef3H8DkGb3rZO8kZXGoBr5Q=",
         "owner": "kem-a",
         "repo": "AppManager",
-        "rev": "5a114f42cc6856d3208f9364abd8cc790a9d738c",
+        "rev": "d35b431aa23a609ad2da38246eca1087d58b5043",
         "type": "github"
       },
       "original": {
