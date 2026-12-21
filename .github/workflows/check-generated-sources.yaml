@@ -21,6 +21,12 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@c5a866b6ab867e88becbed4467b93592bce69f8a # v21
       - name: Generate sources
         working-directory: modules/packages
-        run: nix-shell -p nvfetcher --command 'nvfetcher -l /tmp/nvfetcher-changes --keep-old'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          keyfile="$(mktemp)"
+          trap 'rm -f "$keyfile"' EXIT
+          printf '[keys]\ngithub = "%s"\n' "$GITHUB_TOKEN" > "$keyfile"
+          nix shell --inputs-from ../.. nixpkgs#nvfetcher --command nvfetcher --keyfile "$keyfile" --keep-old
       - name: Check generated sources
         run: git diff --exit-code -- modules/packages/_sources

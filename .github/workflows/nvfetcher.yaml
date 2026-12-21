@@ -12,8 +12,7 @@ concurrency:
   group: update-nvfetcher
   cancel-in-progress: true
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 jobs:
   update-nvfetcher:
     runs-on: ubuntu-latest
@@ -39,12 +38,17 @@ jobs:
         uses: DeterminateSystems/determinate-nix-action@cd3e3d6d91e9e7ba9b416a3ad5e5ea1fbc2c072f # v3.25.0
       - name: Run nvfetcher
         id: run-nvfetcher
+        working-directory: modules/packages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          cd modules/packages
           change_log="$(mktemp)"
 
-          nix-shell -p nvfetcher --command "nvfetcher -l $change_log --keep-old"
+          keyfile="$(mktemp)"
+          trap 'rm -f "$keyfile" "$change_log"' EXIT
+          printf '[keys]\ngithub = "%s"\n' "$GITHUB_TOKEN" > "$keyfile"
+          nix shell --inputs-from ../.. nixpkgs#nvfetcher --command nvfetcher --keyfile "$keyfile" -l "$change_log" --keep-old
 
           {
             echo 'changes<<EOF'
