@@ -270,11 +270,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798136567,
-        "narHash": "sha256-au0FsABXYSmHSA/ko4fwWaaaDRWIKypQgxUtPXqFe44=",
+        "lastModified": 1798160579,
+        "narHash": "sha256-0BYTamp/cDO3BfpJEjSpWNPdbeBbc/XgvnOPDKWNfwg=",
         "owner": "brizzbuzz",
         "repo": "opnix",
-        "rev": "b2f2671011b26a834822b687bba785159b4072d0",
+        "rev": "b3936eb8db94f971d15c2ea353251926405ea145",
         "type": "github"
       },
       "original": {
