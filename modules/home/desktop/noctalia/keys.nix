@@ -98,7 +98,7 @@
         "Mod+Tab" = "scratchpad-focus-next";
 
         # Screenshots
-        "Mod+Shift+S" = once "spawn ${ipc}screenshot-region --annotate";
+        "Mod+Shift+S" = once "spawn ${ipc}screenshot-region";
       }
       // workspaceBinds;
     };

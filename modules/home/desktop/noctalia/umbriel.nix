@@ -26,7 +26,10 @@
           };
 
           input = {
-            focus.follows_mouse = "sloppy";
+            focus = {
+              follows_mouse = "sloppy";
+              hover_raises = false;
+            };
 
             keyboard = {
               inherit (osConfig.services.xserver.xkb) layout variant;
