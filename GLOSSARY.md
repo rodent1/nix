@@ -43,7 +43,7 @@ _Avoid_: host fragment, hostconfig
 The home configuration that belongs to the desktop session, received only by hosts that have one.
 
 **Secret**:
-A value opnix fetches from 1Password during activation, declared by the module that reads it, which reaches its file through `secretPaths`.
+A value the NixOS opnix service fetches from 1Password at boot or on refresh. Its consumer declares it and uses `secretPaths` to locate the file.
 _Avoid_: credential, key file
 
 ## Desktop

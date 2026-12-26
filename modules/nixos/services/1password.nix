@@ -11,7 +11,16 @@
     }:
     {
       config = lib.mkMerge [
-        { programs._1password.enable = true; }
+        {
+          programs._1password.enable = true;
+
+          services.onepassword-secrets = {
+            enable = true;
+            tokenFile = "/etc/opnix-token";
+            # Consumers read persistent files. Refreshing secrets must not restart sessions.
+            systemdIntegration.enable = false;
+          };
+        }
 
         (lib.mkIf config.modules.desktop.enable {
           programs._1password-gui = {
@@ -23,31 +32,29 @@
         })
 
         (lib.mkIf config.wsl.enable {
-          home-manager.users.stianrs =
-            { config, ... }:
-            {
-              programs.onepassword-secrets.secrets.onepassToken = {
-                reference = "op://dotfiles/1password/OP_SERVICE_ACCOUNT_TOKEN";
-                path = ".config/1Password/op-service-account-token";
-                mode = "0600";
-              };
+          services.onepassword-secrets.secrets.onepassToken = {
+            reference = "op://dotfiles/1password/OP_SERVICE_ACCOUNT_TOKEN";
+            owner = "stianrs";
+            group = "stianrs";
+          };
 
-              programs.fish.functions.op = {
-                body = ''
-                  env OP_SERVICE_ACCOUNT_TOKEN="$(cat ${config.programs.onepassword-secrets.secretPaths.onepassToken})" ${pkgs._1password-cli}/bin/op $argv
-                '';
-              };
-
-              programs.fish.shellAliases = {
-                ssh = "ssh.exe";
-                "ssh-add" = "ssh-add.exe";
-              };
-
-              programs.git.settings = {
-                core.sshCommand = "ssh.exe";
-                gpg.ssh.program = "op-ssh-sign-wsl.exe";
-              };
+          home-manager.users.stianrs = {
+            programs.fish.functions.op = {
+              body = ''
+                env OP_SERVICE_ACCOUNT_TOKEN="$(cat ${config.services.onepassword-secrets.secretPaths.onepassToken})" ${pkgs._1password-cli}/bin/op $argv
+              '';
             };
+
+            programs.fish.shellAliases = {
+              ssh = "ssh.exe";
+              "ssh-add" = "ssh-add.exe";
+            };
+
+            programs.git.settings = {
+              core.sshCommand = "ssh.exe";
+              gpg.ssh.program = "op-ssh-sign-wsl.exe";
+            };
+          };
         })
       ];
     };

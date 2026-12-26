@@ -8,7 +8,7 @@ This repo contains my complete system configuration for a declarative, reproduci
 
 - ❄️ **Nix flakes**: Modular, composable, version-locked
 - 🐟 **Fish shell**: Minimal `fish` shell setup and a `Starship` prompt.
-- 🔐 **Secrets management**: Secrets encrypted and managed with `opnix`
+- 🔐 **Secrets management**: 1Password secrets provisioned by the NixOS `opnix` service
 - 🧰 **WSL2-friendly**: Tested extensively in Windows Subsystem for Linux
 - 🧪 **Development modules**: Streamlined development environments for multiple languages and tools
 - 🧩 **Custom packages**: Custom `nixpkgs` overlays and pkgs managed declaratively
@@ -82,23 +82,8 @@ host and generated hardware module first.
       --option experimental-features "nix-command flakes"
     ```
 
-    The first activation installs Home Manager, `nh`, and `opnix`. OpNix safely
-    skips secret retrieval while its user token is absent.
-
-4. Store the 1Password service-account token as the user. The `-path` option
-   must appear before the `set` subcommand:
-
-    ```bash
-    mkdir -p ~/.config/opnix
-    opnix token -path "$HOME/.config/opnix/token" set
-    chmod 600 ~/.config/opnix/token
-    ```
-
-5. Activate once more to retrieve Home Manager secrets:
-
-    ```bash
-    nh os switch
-    ```
+4. [Provision the system token](#1password-secrets) before using services that
+   depend on 1Password.
 
 ### WSL host: `work`
 
@@ -116,14 +101,63 @@ sudo nixos-rebuild switch \
   --option experimental-features "nix-command flakes"
 ```
 
-Install the user-scoped OpNix token as described above, then run:
+[Provision the system token](#1password-secrets) as on the physical hosts.
+The Fish `op` function uses a separate CLI token from `dotfiles / 1password`.
+
+### 1Password secrets
+
+Use a dedicated bootstrap service account with read access to `dotfiles` only.
+In a private terminal on each host, set the token and refresh the files.
+The token prompt echoes input. Never put the token in the flake.
 
 ```bash
-nh os switch
+sudo opnix token set
+sudo systemctl restart opnix-secrets.service
+sudo journalctl -u opnix-secrets.service -n 20 --no-pager
 ```
 
-Subsequent rebuilds can use `nh os switch` while the repository remains at
-`/home/stianrs/nix` and the checkout contains the intended branch or revision.
+Check for `refresh=complete`. A missing `/etc/opnix-token` skips retrieval
+without failing the service. The service manages token permissions as
+`root:onepassword-secrets` with mode `0640`. Keep users out of this group.
+
+The service refreshes persistent files under `/var/lib/opnix/secrets` at boot.
+After rotating a secret, restart the service explicitly. An unchanged rebuild
+may skip it. The NAS credentials stay root-only. Atuin and the WSL CLI read
+their own user-owned files. Restart long-running consumers separately.
+
+### T3 Code on `gamer`
+
+Store the T3 service account token in `dotfiles / T3 Code / OP_SERVICE_ACCOUNT_TOKEN`.
+Opnix renders [the service environment](modules/hosts/gamer.nix) and provisions
+the `dotfiles / Agent Git signing` SSH key. Home Manager links `~/.t3/service.env`
+to the rendered file. T3 and its children receive the T3 token at startup.
+Vault access is set in 1Password. Giving T3 read access to `dotfiles` also
+exposes the other secrets in that vault.
+
+After the first refresh or a token change, run `t3 service restart` from
+outside T3 when no agent turns are running. T3 can start before the boot
+refresh finishes and keep the previous environment. Check `op vault list`
+in a new T3 session. Git signs with the agent key and SSH uses it for the
+`tank` alias. Authorize the public key on that account. Desktop sessions
+continue to use 1Password.
+
+### Migrating from Home Manager
+
+1. Before switching each host, provision a fresh system token with
+   `sudo opnix token set` using the existing opnix installation. Check for an
+   older `/etc/opnix-token` first. The command replaces it.
+2. On `gamer`, move the old regular `~/.t3/service.env` aside privately before
+   switching so Home Manager can create the link. Preserve any custom settings
+   in the template. Keep the existing T3 session running until refresh succeeds.
+3. Run `nh os switch` on the matching host and verify the refresh as above.
+   Check Atuin, the NAS mount or WSL CLI as applicable. Restart and test T3 on
+   `gamer`.
+4. After verification, retire the old user bootstrap token and remove obsolete
+   copies. Opnix leaves previously managed files in place. Check
+   `~/.config/opnix/token`, `~/.config/atuin/key`, `~/.config/personal-share/`,
+   `~/.config/1Password/{op-service-account-token,t3-service-account-token}`,
+   `~/.ssh/git-signing-agent` and the saved T3 environment. Keep the new link.
+   Revoke any shared old token only after all its consumers have migrated.
 
 ## 🛠️ Operator Quick Start
 

@@ -49,5 +49,5 @@
 
 ## Generated And Secrets
 
-- Secrets are handled with `opnix`. `modules/home/security/opnix/` only enables it and names the token; each secret is declared in `programs.onepassword-secrets.secrets` by the module that reads it, which reaches the file through `programs.onepassword-secrets.secretPaths.<name>` rather than restating the path.
+- `modules/nixos/services/1password.nix` enables opnix and names the system bootstrap token. Declare each secret in `services.onepassword-secrets.secrets` alongside its consumer. Use `secretPaths.<name>` or `templatePaths.<name>` on that service instead of restating paths. Home Manager modules access it through `osConfig`. Set ownership on user-facing outputs and keep the bootstrap token restricted to the system service.
 - To refresh nvfetcher-managed sources, run from `modules/packages/`: `nix-shell -p nvfetcher --command 'nvfetcher -l /tmp/nvfetcher-changes --keep-old'`.

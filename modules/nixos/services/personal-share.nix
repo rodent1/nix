@@ -9,19 +9,16 @@
     let
       user = config.users.users.stianrs;
       group = config.users.groups.${user.group};
-      opnix = config.home-manager.users.stianrs.programs.onepassword-secrets;
+      opnix = config.services.onepassword-secrets;
     in
     {
       config = lib.mkIf (!config.wsl.enable) {
-        home-manager.users.stianrs.programs.onepassword-secrets = {
-          secrets.personalSharePassword = {
-            reference = "op://dotfiles/truenas-personal/password";
-            path = ".config/personal-share/password";
-          };
+        services.onepassword-secrets = {
+          secrets.personalSharePassword.reference = "op://dotfiles/truenas-personal/password";
 
           # mount.cifs only reads the password from a key=value file.
           templates.personalShareCredentials = {
-            path = ".config/personal-share/credentials";
+            path = "personal-share.credentials";
             content = ''
               username=personal
               password=${opnix.placeholder.personalSharePassword}
@@ -50,6 +47,7 @@
             "noauto"
             "nofail"
             "x-systemd.automount"
+            "x-systemd.after=opnix-secrets.service"
             "x-systemd.idle-timeout=10min"
             "x-systemd.mount-timeout=10s"
           ];

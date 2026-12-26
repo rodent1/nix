@@ -10,11 +10,51 @@
       pkgs,
       ...
     }:
+    let
+      opnix = config.services.onepassword-secrets;
+    in
     {
       imports = [ ./_hardware/gamer.nix ];
 
       config = lib.mkMerge [
         {
+          services.onepassword-secrets = {
+            secrets.t3SshKey = {
+              reference = "op://dotfiles/Agent Git signing/private key?ssh-format=openssh";
+              owner = "stianrs";
+              group = "stianrs";
+            };
+            secrets.t3ServiceAccountToken.reference = "op://dotfiles/T3 Code/OP_SERVICE_ACCOUNT_TOKEN";
+
+            templates.t3ServiceEnv = {
+              path = "t3-service.env";
+              owner = "stianrs";
+              group = "stianrs";
+              content = ''
+                OP_SERVICE_ACCOUNT_TOKEN=${opnix.placeholder.t3ServiceAccountToken}
+                GIT_CONFIG_COUNT=1
+                GIT_CONFIG_KEY_0=user.signingkey
+                GIT_CONFIG_VALUE_0=${opnix.secretPaths.t3SshKey}
+              '';
+            };
+          };
+
+          home-manager.users.stianrs =
+            { config, ... }:
+            {
+              # T3 reads this path on startup, including before desktop login.
+              home.file.".t3/service.env".source =
+                config.lib.file.mkOutOfStoreSymlink opnix.templatePaths.t3ServiceEnv;
+
+              programs.ssh.settings.t3Tank = {
+                header = ''Match originalhost tank exec "test \"$T3_BOOT_SERVICE_UNIT\" = t3code.service"'';
+                IdentityAgent = "none";
+                IdentityFile = opnix.secretPaths.t3SshKey;
+                IdentitiesOnly = true;
+                BatchMode = true;
+              };
+            };
+
           hardware = {
             graphics = {
               enable = true;
