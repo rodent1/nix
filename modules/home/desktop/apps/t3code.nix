@@ -12,18 +12,9 @@
       home.packages = [
         (pkgs.linkFarm "t3code-desktop" {
           "bin/t3code-desktop" = lib.getExe t3code;
+          "share/applications" = "${t3code}/share/applications";
           "share/icons" = "${t3code}/share/icons";
         })
       ];
-
-      # AppManager's user-local t3code.desktop shadows the nixpkgs entry.
-      xdg.desktopEntries.t3code-nix = {
-        name = "T3 Code (Nix)";
-        exec = "${lib.getExe t3code} %U";
-        icon = "t3code";
-        categories = [ "Development" ];
-        mimeType = [ "x-scheme-handler/t3code" ];
-        settings.StartupWMClass = "com.t3tools.T3Code";
-      };
     };
 }
