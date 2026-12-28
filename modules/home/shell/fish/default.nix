@@ -11,10 +11,6 @@
 
           plugins = [
             {
-              name = "done";
-              inherit (pkgs.fishPlugins.done) src;
-            }
-            {
               name = "fzf-fish";
               inherit (pkgs.fishPlugins.fzf-fish) src;
             }
