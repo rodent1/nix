@@ -6,7 +6,6 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
@@ -32,18 +31,14 @@
         })
 
         (lib.mkIf config.wsl.enable {
-          services.onepassword-secrets.secrets.onepassToken = {
-            reference = "op://dotfiles/1password/OP_SERVICE_ACCOUNT_TOKEN";
-            owner = "stianrs";
-            group = "stianrs";
-          };
-
           home-manager.users.stianrs = {
-            programs.fish.functions.op = {
-              body = ''
-                env OP_SERVICE_ACCOUNT_TOKEN="$(cat ${config.services.onepassword-secrets.secretPaths.onepassToken})" ${pkgs._1password-cli}/bin/op $argv
-              '';
-            };
+            programs.fish.functions.op.body = ''
+              # Search only the Windows PATH. A bare where.exe lookup also searches the current directory.
+              set -l matches (/mnt/c/Windows/System32/where.exe '$PATH:op.exe' | string trim)
+              set -q matches[1]; or return 127
+              set -l op_exe (wslpath -u "$matches[1]"); or return 1
+              "$op_exe" $argv
+            '';
 
             programs.fish.shellAliases = {
               ssh = "ssh.exe";
