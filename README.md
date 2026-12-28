@@ -101,8 +101,16 @@ sudo nixos-rebuild switch \
   --option experimental-features "nix-command flakes"
 ```
 
-[Provision the system token](#1password-secrets) as on the physical hosts.
-The Fish `op` function uses a separate CLI token from `dotfiles / 1password`.
+[Provision the system token](#1password-secrets) for Atuin. For interactive
+use, install 1Password and 1Password CLI on Windows and make sure `op.exe`
+is on the Windows PATH. Enable Windows Hello in 1Password and select
+**Settings > Developer > Integrate with 1Password CLI**. In a new Fish shell,
+run `op vault list` and approve the Windows prompt. Fish finds `op.exe` on the
+Windows PATH without adding Windows directories to the WSL PATH.
+
+When migrating from the CLI service account, remove the obsolete
+`/var/lib/opnix/secrets/onepassToken` after verifying Windows access.
+Keep `/etc/opnix-token` for the system service.
 
 ### 1Password secrets
 
@@ -122,8 +130,8 @@ without failing the service. The service manages token permissions as
 
 The service refreshes persistent files under `/var/lib/opnix/secrets` at boot.
 After rotating a secret, restart the service explicitly. An unchanged rebuild
-may skip it. The NAS credentials stay root-only. Atuin and the WSL CLI read
-their own user-owned files. Restart long-running consumers separately.
+may skip it. The NAS credentials stay root-only. Atuin reads a user-owned
+key file. Restart long-running consumers separately.
 
 ### T3 Code on `gamer`
 
