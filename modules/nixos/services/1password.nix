@@ -11,7 +11,8 @@
     {
       config = lib.mkMerge [
         {
-          programs._1password.enable = true;
+          # The Linux CLI cannot reach the Windows app, so WSL uses op.exe instead.
+          programs._1password.enable = !config.wsl.enable;
 
           services.onepassword-secrets = {
             enable = true;
@@ -32,15 +33,8 @@
 
         (lib.mkIf config.wsl.enable {
           home-manager.users.stianrs = {
-            programs.fish.functions.op.body = ''
-              # Search only the Windows PATH. A bare where.exe lookup also searches the current directory.
-              set -l matches (/mnt/c/Windows/System32/where.exe '$PATH:op.exe' | string trim)
-              set -q matches[1]; or return 127
-              set -l op_exe (wslpath -u "$matches[1]"); or return 1
-              "$op_exe" $argv
-            '';
-
             programs.fish.shellAliases = {
+              op = "op.exe";
               ssh = "ssh.exe";
               "ssh-add" = "ssh-add.exe";
             };

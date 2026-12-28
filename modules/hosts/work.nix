@@ -4,8 +4,6 @@
   };
 
   internal.nixosModules.work = _: {
-    imports = [ ./_hardware/work.nix ];
-
     wsl.enable = true;
 
     home-manager.users.stianrs.modules.kubernetes.enable = false;

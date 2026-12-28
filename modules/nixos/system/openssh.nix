@@ -1,10 +1,11 @@
 {
   internal.nixosModules.default =
-    { lib, ... }:
+    { config, lib, ... }:
     {
       config = {
         services.openssh = {
-          enable = true;
+          # A WSL host is reached through Windows, and NixOS-WSL disables the firewall.
+          enable = !config.wsl.enable;
           openFirewall = true;
           # Don't allow home-directory authorized_keys
           authorizedKeysFiles = lib.mkForce [ "/etc/ssh/authorized_keys.d/%u" ];
