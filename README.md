@@ -105,8 +105,8 @@ sudo nixos-rebuild switch \
 use, install 1Password and 1Password CLI on Windows and make sure `op.exe`
 is on the Windows PATH. Enable Windows Hello in 1Password and select
 **Settings > Developer > Integrate with 1Password CLI**. In a new Fish shell,
-run `op vault list` and approve the Windows prompt. Fish finds `op.exe` on the
-Windows PATH without adding Windows directories to the WSL PATH.
+run `op vault list` and approve the Windows prompt. Fish aliases `op` to
+`op.exe`, which WSL finds through the imported Windows PATH.
 
 When migrating from the CLI service account, remove the obsolete
 `/var/lib/opnix/secrets/onepassToken` after verifying Windows access.
