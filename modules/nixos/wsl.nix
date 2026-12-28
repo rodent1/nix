@@ -12,7 +12,7 @@
           defaultUser = "stianrs";
 
           wslConf = {
-            interop.appendWindowsPath = false;
+            interop.appendWindowsPath = true;
             network.generateHosts = false;
           };
         };
