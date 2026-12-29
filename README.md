@@ -28,7 +28,6 @@ by purpose under `modules/`.
     ├── home/             # Reusable Home Manager features and the desktop bundle
     ├── hosts/            # One file per host: metadata and host bundle, plus hardware
     ├── nixos/            # Shared NixOS features
-    ├── overlays/         # Private package-set overlays
     ├── packages/         # Exported packages, recipes, and generated sources
     └── users/            # Per-user NixOS accounts and Home Manager defaults
 ```

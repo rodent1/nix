@@ -7,6 +7,14 @@
 let
   additions =
     final: prev: lib.mapAttrs (_: recipe: final.callPackage recipe { }) config.internal.packageRecipes;
+
+  unstable = final: prev: {
+    unstable = import inputs.nixpkgs-unstable {
+      inherit (final.stdenv.hostPlatform) system;
+      config.allowUnfree = true;
+      overlays = [ ];
+    };
+  };
 in
 {
   perSystem =
@@ -16,8 +24,7 @@ in
         inherit system;
         overlays = [
           additions
-          config.internal.overlays.aliases
-          config.internal.overlays.unstable
+          unstable
         ];
         config.allowUnfree = true;
       };

@@ -28,16 +28,5 @@
       type = lib.types.lazyAttrsOf lib.types.path;
       default = { };
     };
-
-    overlays = {
-      aliases = lib.mkOption {
-        type = lib.types.unspecified;
-        default = final: prev: { };
-      };
-      unstable = lib.mkOption {
-        type = lib.types.unspecified;
-        default = final: prev: { };
-      };
-    };
   };
 }
