@@ -30,12 +30,6 @@ in
           # so its Home Manager modules need no guard of their own.
           home-manager.users.stianrs.imports = [ desktopHome ];
 
-          boot.loader.systemd-boot.enable = true;
-          boot.loader.efi.canTouchEfiVariables = true;
-          boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
-
-          networking.networkmanager.enable = true;
-
           environment.systemPackages =
             # Noctalia Greeter discovers NixOS sessions through the system profile.
             config.services.displayManager.sessionPackages
@@ -55,19 +49,6 @@ in
               enable = true;
               recommendedServices.enable = true;
             };
-          };
-
-          i18n.defaultLocale = "en_GB.UTF-8";
-          i18n.extraLocaleSettings = {
-            LC_ADDRESS = "nb_NO.UTF-8";
-            LC_IDENTIFICATION = "nb_NO.UTF-8";
-            LC_MEASUREMENT = "nb_NO.UTF-8";
-            LC_MONETARY = "nb_NO.UTF-8";
-            LC_NAME = "nb_NO.UTF-8";
-            LC_NUMERIC = "nb_NO.UTF-8";
-            LC_PAPER = "nb_NO.UTF-8";
-            LC_TELEPHONE = "nb_NO.UTF-8";
-            LC_TIME = "nb_NO.UTF-8";
           };
 
           fonts.enableDefaultPackages = true;
@@ -144,10 +125,8 @@ in
             upower.enable = true;
           };
 
-          console.keyMap = "no";
           security.rtkit.enable = true;
           security.pam.services.greetd.enableGnomeKeyring = true;
-          security.sudo.wheelNeedsPassword = false;
         })
       ];
     };

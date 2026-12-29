@@ -35,6 +35,8 @@
 
           services.automatic-timezoned.enable = true;
           hardware.bluetooth.enable = true;
+          # Subnet routes are accepted from the tray when travelling. At home they
+          # would send NAS and Kubernetes traffic through gamer.
           services.tailscale.useRoutingFeatures = "client";
 
           modules = {

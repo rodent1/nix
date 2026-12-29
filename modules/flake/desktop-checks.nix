@@ -17,9 +17,18 @@ let
       home.services.xembed-sni-proxy.enable
     ];
 
-  headlessGamer = hosts.gamer.extendModules {
-    modules = [ { modules.desktop.enable = lib.mkForce false; } ];
-  };
+  headless =
+    host:
+    host.extendModules {
+      modules = [ { modules.desktop.enable = lib.mkForce false; } ];
+    };
+  headlessGamer = headless hosts.gamer;
+  headlessLaptop = headless hosts.laptop;
+
+  # Forcing the derivation path runs the NixOS assertions. seq drops the path,
+  # so the check never depends on building the host.
+  evaluates = host: builtins.seq host.config.system.build.toplevel.drvPath true;
+
   desktopWork = hosts.work.extendModules {
     modules = [ { modules.desktop.enable = true; } ];
   };
@@ -32,7 +41,12 @@ in
       assert lib.assertMsg (sessionMatches false hosts.work)
         "work unexpectedly enables a desktop session";
       assert lib.assertMsg (sessionMatches false headlessGamer)
-        "disabling the desktop leaves session configuration enabled";
+        "disabling the desktop on gamer leaves session configuration enabled";
+      assert lib.assertMsg (sessionMatches false headlessLaptop)
+        "disabling the desktop on laptop leaves session configuration enabled";
+      # A physical host must stay installable without a desktop session.
+      assert evaluates headlessGamer;
+      assert evaluates headlessLaptop;
       assert lib.assertMsg (builtins.any (
         entry: !entry.assertion && entry.message == "modules.desktop.enable is not supported on WSL hosts."
       ) desktopWork.config.assertions) "desktop enablement on WSL must be rejected";
