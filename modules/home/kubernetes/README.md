@@ -1,16 +1,19 @@
 # Kubernetes CLI plugins
 
-Kubernetes CLI plugins are managed with [Krew](https://krew.sigs.k8s.io/), configured through Home Manager.
+Home Manager installs `kubectl` and [Krew](https://krew.sigs.k8s.io/) on
+`laptop` and `gamer`. The `work` host disables Kubernetes tooling.
+Install and update plugins separately for each user on each host.
 
 ## First-time setup
 
-After activating the Home Manager configuration on a new host, initialize Krew by installing its own plugin:
+After activation, install Krew as a `kubectl` plugin.
 
 ```sh
 krew install krew
 ```
 
-Then install the recommended plugins using `kubectl`:
+Open a new Fish shell so it adds the newly created `~/.krew/bin` to `PATH`.
+Then install the recommended plugins and verify the result.
 
 ```sh
 kubectl krew install \
@@ -20,6 +23,7 @@ kubectl krew install \
   node-shell \
   rook-ceph \
   view-secret
+kubectl krew list
 ```
 
 ### Recommended plugins
@@ -33,21 +37,8 @@ kubectl krew install \
 | `rook-ceph` | Inspect and manage Rook-Ceph storage |
 | `view-secret` | Decode and inspect Kubernetes secrets |
 
-These match the plugins used in the existing home-ops environment.
+## Updates
 
-## Verification
-
-List installed plugins:
-
-```sh
-kubectl krew list
-```
-
-Check for available updates:
-
-```sh
-kubectl krew update
-kubectl krew upgrade
-```
-
-Krew plugins are installed per user and are not automatically installed or upgraded by Home Manager. Repeat the initial setup on each new host.
+`kubectl krew update` refreshes the plugin index. `kubectl krew upgrade`
+upgrades all installed plugins, including Krew itself. To upgrade a single
+plugin, name it explicitly, for example `kubectl krew upgrade cnpg`.
