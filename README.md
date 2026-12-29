@@ -143,7 +143,7 @@ the target host for `gamer` when building.
 | --- | --- |
 | Inspect outputs | `nix flake show --all-systems` |
 | Evaluate without building | `nix flake check --no-build` |
-| Run desktop and formatting checks | `nix flake check` |
+| Run all checks | `nix flake check` |
 | Build a host | `nix build .#nixosConfigurations.gamer.config.system.build.toplevel` |
 | Build the exported package | `nix build .#flate` |
 

@@ -9,7 +9,7 @@
 ## Entry Points
 
 - `flake.nix` contains inputs and the minimal flake-parts/import-tree bootstrap.
-- The public outputs are `nixosConfigurations.{laptop,gamer,work}`, `packages.x86_64-linux.flate`, `checks.x86_64-linux.{desktop,treefmt}`, and `formatter.x86_64-linux`.
+- The public outputs are `nixosConfigurations.{laptop,gamer,work}`, `packages.x86_64-linux.flate`, `checks.x86_64-linux.{desktop,hosts,treefmt}`, and `formatter.x86_64-linux`.
 - `modules/flake/hosts.nix` wires embedded Home Manager into every host for user `stianrs`.
 - Each host lives in one file, `modules/hosts/<hostname>.nix`: its metadata and its host bundle. The host bundle merges into `internal.nixosModules.<hostname>` and sets the host's home configuration through `home-manager.users.stianrs`.
 - `work` is the WSL host: its host bundle sets `wsl.enable`. Every host imports the nixos-wsl module, which stays inert until that option is set.
@@ -24,6 +24,7 @@
 - Desktop session Home Manager behavior merges into `internal.homeModules.desktop`. `modules/nixos/desktop.nix` imports that bundle only when NixOS `modules.desktop.enable` is set, so its modules carry no desktop guard. A host bundle puts its desktop session lines under one `lib.mkIf config.modules.desktop.enable`.
 - `modules/nixos/desktop.nix` enables Umbriel in NixOS. Within the desktop bundle, only `modules/home/desktop/noctalia/umbriel.nix` enables it in Home Manager.
 - Each desktop app owns its autostart and window rules under `programs.umbriel.settings` (`general.autostart`, `window_rule`). Keybindings stay in `modules/home/desktop/noctalia/keys.nix` and host bundles set the monitor layout. `checks.desktop` validates the merged Umbriel TOML for each desktop host, requires the same Noctalia and Umbriel packages in NixOS and Home Manager, and evaluates each physical host with the desktop session forced off.
+- `checks.hosts` guards rules that span modules: what a WSL host must not run, and secret ownership and permissions.
 - Domain terms (host, bundle, desktop session, desktop app) are defined in `GLOSSARY.md`; use them in code, comments and docs.
 - `modules.*` holds only the options a host bundle selects: NixOS `desktop.enable` and `services.tailscale.enable`, and Home Manager `kubernetes.enable`. Every other module applies unconditionally in its bundle. Declare a new option only when hosts need different values, and test it where its behavior lives rather than mirroring it into Home Manager.
 
