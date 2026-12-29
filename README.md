@@ -1,17 +1,18 @@
 ![Banner](logo.png)
 
-# ❄️ My Nix Flake Repository 🚧
+# ❄️ NixOS and Home Manager
 
-This repo contains my complete system configuration for a declarative, reproducible, and minimal NixOS setup — tailored for daily development, Kubernetes home-ops, WSL2 integration and fish shell.
+This flake configures three `x86_64-linux` hosts and embeds Home Manager for
+`stianrs`. All three use Fish, Starship, and the NixOS opnix service for
+1Password secrets.
 
-## ✨ Features
+| Host | Platform | Desktop session | Kubernetes tools | Tailscale | Rex server |
+| --- | --- | --- | --- | --- | --- |
+| [gamer](modules/hosts/gamer.nix) | Physical | Umbriel and Noctalia | Yes | Subnet router and exit node | `rex-gamer` |
+| [laptop](modules/hosts/laptop.nix) | Physical | Umbriel and Noctalia | Yes | Client | `rex-laptop` |
+| [work](modules/hosts/work.nix) | WSL2 | None | No | Disabled | Disabled |
 
-- ❄️ **Nix flakes**: Modular, composable, version-locked
-- 🐟 **Fish shell**: Minimal `fish` shell setup and a `Starship` prompt.
-- 🔐 **Secrets management**: 1Password secrets provisioned by the NixOS `opnix` service
-- 🧰 **WSL2-friendly**: Tested extensively in Windows Subsystem for Linux
-- 🧪 **Development modules**: Streamlined development environments for multiple languages and tools
-- 🧩 **Custom packages**: Custom `nixpkgs` overlays and pkgs managed declaratively
+The Rex CLI is available on all three hosts.
 
 ## 🧩 Structure
 
@@ -32,49 +33,44 @@ by purpose under `modules/`.
     └── users/            # Per-user NixOS accounts and Home Manager defaults
 ```
 
-`flake.nix` delegates composition to flake-parts. `import-tree` automatically
-imports every maintained Nix file below `modules/` as a flake-parts module.
-Paths containing an underscore-prefixed segment are excluded; these hold raw
-NixOS modules, package recipes and sources, assets, or application config that
-must be imported explicitly.
+`import-tree` loads Nix files under `modules/` as flake-parts modules.
+Paths with an underscore-prefixed segment, such as `_hardware/` and
+`_recipes/`, require explicit imports.
 
-Modules merge into the private `internal` namespace. `modules/flake/hosts.nix`
-turns that model into the public `nixosConfigurations.{laptop,gamer,work}`
-outputs and embeds Home Manager for `stianrs`. The concrete account and personal
-Home Manager defaults live under `modules/users/stianrs/`. The default bundles apply
-to every host. Each host's bundle lives in `modules/hosts/<host>.nix` and holds
-both its system configuration and its host-specific home configuration.
-`modules.desktop.enable` on NixOS selects the desktop session and imports the
-desktop bundle only on hosts that select it. Desktop enablement on WSL is
-rejected. [GLOSSARY.md](GLOSSARY.md) defines these terms.
+[Host assembly](modules/flake/hosts.nix) combines the default bundles,
+[personal defaults](modules/users/stianrs/), and each host bundle into
+`nixosConfigurations.<host>`. Each host bundle contains both system and home
+configuration. On physical hosts, `modules.desktop.enable` selects the desktop
+session and imports the desktop bundle. WSL rejects this option when enabled.
+See the [glossary](GLOSSARY.md) for definitions.
 
-The package overlay combines local recipes, stable aliases, and an unstable
-package set. The resulting package set is shared by NixOS, Home Manager, and
-the exported `packages.x86_64-linux` outputs.
+NixOS, Home Manager, and the exported packages share the same stable nixpkgs
+with local package recipes and `pkgs.unstable`.
 
 ## 🚀 Bootstrap
 
-This repository contains hardware configuration for the physical `laptop` and
-`gamer` hosts, plus the `work` NixOS-WSL host. Only deploy an output to its
-matching machine; a new machine with different disks or hardware needs its own
-host and generated hardware module first.
+Use the output matching your host. A new physical host needs its own host
+bundle and generated hardware module.
 
 ### Physical hosts: `laptop` or `gamer`
 
 1. Install a minimal NixOS system from the ISO/USB installer and boot into it.
    Ensure the `stianrs` user exists and can use `sudo`.
 
-2. Install Git temporarily and clone the repository at the path expected by
-   `programs.nh.flake`:
+2. Clone the repository as `stianrs` at the path expected by `programs.nh.flake`.
 
     ```bash
-    nix-shell -p git
-    git clone https://github.com/rodent1/nix /home/stianrs/nix
-    exit
+    nix-shell -p git --run 'git clone https://github.com/rodent1/nix /home/stianrs/nix'
     ```
 
-3. Apply the matching host output. Replace `gamer` with `laptop` as
-   appropriate:
+3. **Check the filesystem UUIDs before switching.** Reformatting can change
+   them even on the same host. Compare `lsblk -f` and the installer's
+   `/etc/nixos/hardware-configuration.nix` with the matching
+   [hardware module](modules/hosts/_hardware/). If the layout or UUIDs
+   changed, refresh that module from the new installation and verify the
+   entries for `/` and `/boot`.
+
+4. Apply the matching host output. Replace `gamer` with `laptop` as appropriate.
 
     ```bash
     sudo nixos-rebuild switch \
@@ -82,19 +78,20 @@ host and generated hardware module first.
       --option experimental-features "nix-command flakes"
     ```
 
-4. [Provision the system token](#1password-secrets) before using services that
-   depend on 1Password.
+5. [Provision the system token](#1password-secrets) and enable the SSH agent
+   in the 1Password desktop app for SSH and Git signing.
+6. Run `sudo tailscale up` and follow the sign-in link. Then run
+   `rex server status` as `stianrs` and follow its sign-in link. Rex joins
+   the tailnet as a separate node.
+7. [Install the Kubernetes CLI plugins](modules/home/kubernetes/README.md).
 
 ### WSL host: `work`
 
-Install NixOS-WSL using its documented distribution/import process first. Once
-the WSL instance has a working Nix installation and the `stianrs` user, clone
-this repository to `/home/stianrs/nix` and apply the WSL output:
+Install [NixOS-WSL](https://github.com/nix-community/NixOS-WSL) first.
+Once `stianrs` can use `sudo`, run these commands as that user inside WSL.
 
 ```bash
-nix-shell -p git
-git clone https://github.com/rodent1/nix /home/stianrs/nix
-exit
+nix-shell -p git --run 'git clone https://github.com/rodent1/nix /home/stianrs/nix'
 
 sudo nixos-rebuild switch \
   --flake /home/stianrs/nix#work \
@@ -108,9 +105,10 @@ is on the Windows PATH. Enable Windows Hello in 1Password and select
 run `op vault list` and approve the Windows prompt. Fish aliases `op` to
 `op.exe`, which WSL finds through the imported Windows PATH.
 
-When migrating from the CLI service account, remove the obsolete
-`/var/lib/opnix/secrets/onepassToken` after verifying Windows access.
-Keep `/etc/opnix-token` for the system service.
+For SSH and Git signing, [enable the 1Password SSH agent on Windows](https://developer.1password.com/docs/ssh/integrations/wsl/).
+In Fish, verify that `ssh-add.exe -l` lists the signing key and
+`command -v op-ssh-sign-wsl.exe` finds the signer. Fish and Git use
+`ssh.exe`, which reads `%USERPROFILE%\.ssh\config` on Windows.
 
 ### 1Password secrets
 
@@ -133,84 +131,26 @@ After rotating a secret, restart the service explicitly. An unchanged rebuild
 may skip it. The NAS credentials stay root-only. Atuin reads a user-owned
 key file. Restart long-running consumers separately.
 
-### T3 Code on `gamer`
+## 🛠️ Development and rebuilds
 
-Store the T3 service account token in `dotfiles / T3 Code / OP_SERVICE_ACCOUNT_TOKEN`.
-Opnix renders [the service environment](modules/hosts/gamer.nix) and provisions
-the `dotfiles / Agent Git signing` SSH key. Home Manager links `~/.t3/service.env`
-to the rendered file. T3 and its children receive the T3 token at startup.
-Vault access is set in 1Password. Giving T3 read access to `dotfiles` also
-exposes the other secrets in that vault.
+Run `lefthook install` once per clone to enable the pre-commit hook. It runs
+`nix fmt` on staged files and stages the results. See [AGENTS.md](AGENTS.md)
+for module conventions and CI checks.
 
-After the first refresh or a token change, run `t3 service restart` from
-outside T3 when no agent turns are running. T3 can start before the boot
-refresh finishes and keep the previous environment. Check `op vault list`
-in a new T3 session. Git signs with the agent key and SSH uses it for the
-`tank` alias. Authorize the public key on that account. Desktop sessions
-continue to use 1Password.
+Run these commands from the repository root with flakes enabled. Substitute
+the target host for `gamer` when building.
 
-### Migrating from Home Manager
+| Task | Command |
+| --- | --- |
+| Inspect outputs | `nix flake show --all-systems` |
+| Evaluate without building | `nix flake check --no-build` |
+| Run desktop and formatting checks | `nix flake check` |
+| Build a host | `nix build .#nixosConfigurations.gamer.config.system.build.toplevel` |
+| Build the exported package | `nix build .#flate` |
 
-1. Before switching each host, provision a fresh system token with
-   `sudo opnix token set` using the existing opnix installation. Check for an
-   older `/etc/opnix-token` first. The command replaces it.
-2. On `gamer`, move the old regular `~/.t3/service.env` aside privately before
-   switching so Home Manager can create the link. Preserve any custom settings
-   in the template. Keep the existing T3 session running until refresh succeeds.
-3. Run `nh os switch` on the matching host and verify the refresh as above.
-   Check Atuin, the NAS mount or WSL CLI as applicable. Restart and test T3 on
-   `gamer`.
-4. After verification, retire the old user bootstrap token and remove obsolete
-   copies. Opnix leaves previously managed files in place. Check
-   `~/.config/opnix/token`, `~/.config/atuin/key`, `~/.config/personal-share/`,
-   `~/.config/1Password/{op-service-account-token,t3-service-account-token}`,
-   `~/.ssh/git-signing-agent` and the saved T3 environment. Keep the new link.
-   Revoke any shared old token only after all its consumers have migrated.
-
-## 🛠️ Operator Quick Start
-
-These commands require Nix with flakes enabled. This flake supports only
-`x86_64-linux`, with the `gamer`, `laptop`, and `work` hosts.
-
-Inspect all supported outputs:
-
-```bash
-nix flake show --all-systems
-```
-
-Evaluate the flake without building derivations for a lightweight check, or run
-the full flake check when builds are appropriate:
-
-```bash
-nix flake check --no-build
-nix flake check
-```
-
-Build the exact system closure for the host being changed, replacing `gamer`
-with `laptop` or `work` when appropriate:
-
-```bash
-nix build .#nixosConfigurations.gamer.config.system.build.toplevel
-```
-
-Build an exported package by name, for example:
-
-```bash
-nix build .#flate
-```
-
-The complete exported package list is found in `./modules/packages/`.
-On configured machines using this repository at `/home/stianrs/nix`, activate
-the checkout with:
-
-```bash
-nh os switch
-```
-
-Unlike the inspection and build commands, activation changes the running
-system. It is for machines already configured from this checkout, not for a
-fresh installation. See [AGENTS.md](AGENTS.md) for contributor-oriented module,
-package, and CI verification guidance.
+On an already configured host, `nh os switch` activates the configuration
+from `/home/stianrs/nix` on the running system. Check that checkout before
+switching, especially when working in another worktree.
 
 ## 📚 References
 
@@ -218,8 +158,4 @@ Built on the shoulders of those who came before me
 
 - [bjw-s nix-config](https://github.com/bjw-s/nix-config)
 - [billimek dotfiles](https://github.com/billimek/dotfiles)
-- [Misterio77/nix-starter-config](https://github.com/Misterio77/nix-starter-configs)
-
-## 🧊 Powered by
-
-Built with love, flakes and frustration. ♥
+- [Misterio77/nix-starter-configs](https://github.com/Misterio77/nix-starter-configs)
