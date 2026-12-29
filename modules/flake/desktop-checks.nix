@@ -17,6 +17,18 @@ let
       home.services.xembed-sni-proxy.enable
     ];
 
+  # A session must not mix versions from nixpkgs and the flake inputs. The
+  # Noctalia options are nullable, and two nulls would install nothing.
+  packagesMatch =
+    host:
+    let
+      system = host.config.programs;
+      home = host.config.home-manager.users.stianrs.programs;
+    in
+    system.noctalia.package != null
+    && system.noctalia.package == home.noctalia.package
+    && system.umbriel.package == home.umbriel.package;
+
   headless =
     host:
     host.extendModules {
@@ -38,6 +50,10 @@ in
     checks.desktop =
       assert lib.assertMsg (sessionMatches true hosts.gamer) "gamer desktop session is incomplete";
       assert lib.assertMsg (sessionMatches true hosts.laptop) "laptop desktop session is incomplete";
+      assert lib.assertMsg (packagesMatch hosts.gamer)
+        "gamer must use the same Noctalia and Umbriel packages in NixOS and Home Manager";
+      assert lib.assertMsg (packagesMatch hosts.laptop)
+        "laptop must use the same Noctalia and Umbriel packages in NixOS and Home Manager";
       assert lib.assertMsg (sessionMatches false hosts.work)
         "work unexpectedly enables a desktop session";
       assert lib.assertMsg (sessionMatches false headlessGamer)
