@@ -16,6 +16,9 @@
 
         networking.networkmanager.enable = true;
 
+        # Neither physical host has a swap device.
+        zramSwap.enable = true;
+
         security.sudo.wheelNeedsPassword = false;
       };
     };
