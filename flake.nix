@@ -48,6 +48,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    razer-dock-battery = {
+      url = "github:rodent1/razer-dock-battery";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     luciole = {
       url = "github:noctalia-dev/luciole/cachix";
       inputs.nixpkgs.follows = "nixpkgs";

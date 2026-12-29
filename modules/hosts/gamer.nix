@@ -97,6 +97,8 @@
         }
 
         (lib.mkIf config.modules.desktop.enable {
+          services.razer-dock-battery.enable = true;
+
           services.displayManager.noctalia-greeter.settings.output.name = "DP-1";
 
           home-manager.users.stianrs = {
