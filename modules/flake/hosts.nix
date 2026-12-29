@@ -34,6 +34,7 @@ let
           # Home Manager modules above, instead of the nixpkgs versions.
           inputs.noctalia.nixosModules.default
           inputs.opnix.nixosModules.default
+          inputs.razer-dock-battery.nixosModules.default
           inputs.umbriel.nixosModules.default
           {
             home-manager = {

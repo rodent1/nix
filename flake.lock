@@ -283,6 +283,26 @@
         "type": "github"
       }
     },
+    "razer-dock-battery": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798574595,
+        "narHash": "sha256-4xurxzfKmLuG51cL94xR+ift/4M70KEoe7jIwqpFLEQ=",
+        "owner": "rodent1",
+        "repo": "razer-dock-battery",
+        "rev": "720ad27ff14db27830c6534a034dc0ffe0535d21",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rodent1",
+        "repo": "razer-dock-battery",
+        "type": "github"
+      }
+    },
     "rex": {
       "inputs": {
         "nixpkgs": [
@@ -313,6 +333,7 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
         "opnix": "opnix",
+        "razer-dock-battery": "razer-dock-battery",
         "rex": "rex",
         "treefmt-nix": "treefmt-nix",
         "umbriel": "umbriel"
