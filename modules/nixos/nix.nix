@@ -30,7 +30,6 @@
           priority = 5;
         }
       ];
-      registryInputs = removeAttrs inputs [ "import-tree" ];
     in
     {
       nix = {
@@ -67,8 +66,12 @@
           builders-use-substitutes = true;
         };
 
-        # Add each flake input as a registry
-        registry = lib.mapAttrs (_: value: { flake = value; }) registryInputs;
+        # Every registered input keeps its source in the system closure, and
+        # registering `self` would rebuild the system on any repository edit.
+        registry = {
+          nixpkgs.flake = inputs.nixpkgs;
+          nixpkgs-unstable.flake = inputs.nixpkgs-unstable;
+        };
 
         # Add nixpkgs input to NIX_PATH
         nixPath = [ "nixpkgs=${inputs.nixpkgs.outPath}" ];

@@ -28,7 +28,6 @@ by purpose under `modules/`.
     ├── home/             # Reusable Home Manager features and the desktop bundle
     ├── hosts/            # One file per host: metadata and host bundle, plus hardware
     ├── nixos/            # Shared NixOS features
-    ├── overlays/         # Private package-set overlays
     ├── packages/         # Exported packages, recipes, and generated sources
     └── users/            # Per-user NixOS accounts and Home Manager defaults
 ```
@@ -144,7 +143,7 @@ the target host for `gamer` when building.
 | --- | --- |
 | Inspect outputs | `nix flake show --all-systems` |
 | Evaluate without building | `nix flake check --no-build` |
-| Run desktop and formatting checks | `nix flake check` |
+| Run all checks | `nix flake check` |
 | Build a host | `nix build .#nixosConfigurations.gamer.config.system.build.toplevel` |
 | Build the exported package | `nix build .#flate` |
 

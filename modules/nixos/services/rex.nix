@@ -5,7 +5,8 @@
       config = lib.mkMerge [
         { home-manager.users.stianrs.programs.rex.enable = true; }
 
-        (lib.mkIf config.modules.desktop.enable {
+        (lib.mkIf (!config.wsl.enable) {
+          # The server is reached remotely, so it must run without a login.
           users.users.stianrs.linger = true;
 
           home-manager.users.stianrs.services.rex = {

@@ -30,6 +30,9 @@ let
           inputs.nix-index-database.nixosModules.nix-index
           # Inert until a host sets wsl.enable; imported everywhere so the option always exists.
           inputs.nixos-wsl.nixosModules.default
+          # The noctalia and umbriel modules select the same packages as their
+          # Home Manager modules above, instead of the nixpkgs versions.
+          inputs.noctalia.nixosModules.default
           inputs.opnix.nixosModules.default
           inputs.umbriel.nixosModules.default
           {
