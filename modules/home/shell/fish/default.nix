@@ -18,15 +18,6 @@
               name = "bass";
               inherit (pkgs.fishPlugins.bass) src;
             }
-            {
-              name = "zoxide";
-              src = pkgs.fetchFromGitHub {
-                owner = "icezyclon";
-                repo = "zoxide.fish";
-                rev = "27a058a661e2eba021b90e9248517b6c47a22674";
-                hash = "sha256-OjrX0d8VjDMxiI5JlJPyu/scTs/fS/f5ehVyhAA/KDM=";
-              };
-            }
           ];
           shellInit = ''
             fish_add_path --global --prepend $HOME/.local/bin $HOME/.cargo/bin
@@ -37,6 +28,12 @@
             set -gx fzf_preview_dir_cmd eza --all --color=always
           '';
 
+          # `--cmd cd` names zoxide's commands `cd` and `cdi`; keep the default names too.
+          shellAliases = {
+            z = "cd";
+            zi = "cdi";
+          };
+
           functions = {
             fish_greeting = {
               description = "Set the fish greeting";
@@ -45,13 +42,14 @@
 
             tempdir = {
               description = "Change to a new temporary directory";
-              body = builtins.readFile ./_config/functions/tempd.fish;
+              body = builtins.readFile ./_config/functions/tempdir.fish;
             };
           };
         };
 
         programs.zoxide = {
           enable = true;
+          options = [ "--cmd cd" ];
         };
       };
     };
