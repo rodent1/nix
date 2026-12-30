@@ -83,6 +83,7 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
           branch: nvfetcher/deps
+          reviewers: rodent1
           title: "chore(deps): Update packages managed by nvfetcher"
           commit-message: "chore(deps): Update packages managed by nvfetcher"
           body: |
