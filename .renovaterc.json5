@@ -1,6 +1,6 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
-  extends: ["github>home-operations/renovate-presets#12.0.0", ":timezone(Europe/Oslo)"],
+  extends: ["github>home-operations/renovate-presets#12.1.0", ":timezone(Europe/Oslo)"],
   // The preset automerges by pushing the branch to main, but no workflow runs on
   // Renovate branches, so updates must go through a PR.
   automergeType: "pr",
