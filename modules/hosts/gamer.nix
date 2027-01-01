@@ -63,7 +63,6 @@
 
             nvidia = {
               open = true;
-              branch = "latest";
 
               modesetting.enable = true;
               powerManagement.enable = true;
