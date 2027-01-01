@@ -6,13 +6,11 @@ This flake configures three `x86_64-linux` hosts and embeds Home Manager for
 `stianrs`. All three use Fish, Starship, and the NixOS opnix service for
 1Password secrets.
 
-| Host | Platform | Desktop session | Kubernetes tools | Tailscale | Rex server |
-| --- | --- | --- | --- | --- | --- |
-| [gamer](modules/hosts/gamer.nix) | Physical | Umbriel and Noctalia | Yes | Subnet router and exit node | `rex-gamer` |
-| [laptop](modules/hosts/laptop.nix) | Physical | Umbriel and Noctalia | Yes | Client | `rex-laptop` |
-| [work](modules/hosts/work.nix) | WSL2 | None | No | Disabled | Disabled |
-
-The Rex CLI is available on all three hosts.
+| Host | Platform | Desktop session | Kubernetes tools | Tailscale |
+| --- | --- | --- | --- | --- |
+| [gamer](modules/hosts/gamer.nix) | Physical | Umbriel and Noctalia | Yes | Subnet router and exit node |
+| [laptop](modules/hosts/laptop.nix) | Physical | Umbriel and Noctalia | Yes | Client |
+| [work](modules/hosts/work.nix) | WSL2 | None | No | Disabled |
 
 ## 🧩 Structure
 
@@ -79,9 +77,7 @@ bundle and generated hardware module.
 
 5. [Provision the system token](#1password-secrets) and enable the SSH agent
    in the 1Password desktop app for SSH and Git signing.
-6. Run `sudo tailscale up` and follow the sign-in link. Then run
-   `rex server status` as `stianrs` and follow its sign-in link. Rex joins
-   the tailnet as a separate node.
+6. Run `sudo tailscale up` and follow the sign-in link.
 7. [Install the Kubernetes CLI plugins](modules/home/kubernetes/README.md).
 
 ### WSL host: `work`

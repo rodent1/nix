@@ -20,8 +20,6 @@ let
     check wslHosts {
       "a WSL host must not run an SSH server" = host: !host.services.openssh.enable;
       "a WSL host must not run Tailscale" = host: !host.services.tailscale.enable;
-      "a WSL host must not run the Rex server" =
-        host: !host.home-manager.users.stianrs.services.rex.enable;
       "a WSL host must not mount the personal share" = host: !host.fileSystems ? "/media/personal";
     }
     ++ check physicalHosts {

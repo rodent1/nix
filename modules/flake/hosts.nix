@@ -10,7 +10,6 @@ let
     inputs.luciole.homeModules.default
     inputs.nix-index-database.homeModules.nix-index
     inputs.noctalia.homeModules.default
-    inputs.rex.homeManagerModules.default
     inputs.umbriel.homeModules.default
   ];
 
