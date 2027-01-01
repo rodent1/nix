@@ -290,11 +290,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798574595,
-        "narHash": "sha256-4xurxzfKmLuG51cL94xR+ift/4M70KEoe7jIwqpFLEQ=",
+        "lastModified": 1798783317,
+        "narHash": "sha256-IeTeBgQwAu/jlOLErYH7klTVhInnNMXM4FVMvSl9ds0=",
         "owner": "rodent1",
         "repo": "razer-dock-battery",
-        "rev": "720ad27ff14db27830c6534a034dc0ffe0535d21",
+        "rev": "a07cdb8ee7cd57b50dbc6c33fbb7f94d6e4fc307",
         "type": "github"
       },
       "original": {
