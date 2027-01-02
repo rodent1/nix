@@ -49,10 +49,10 @@ desktop session against its own pinned nixpkgs.
 
 When changing login managers, use `nh os boot` from the configured checkout
 and reboot. Choose **Pollen** at login. The **Umbriel** entry starts the
-compositor alone. On laptop, the login screen uses the desktop scale when
-only the built-in panel is connected. Enable sharing in Pollen Settings to
-use your own appearance and monitor layout at login. A shared layout takes
-precedence over the laptop default.
+compositor alone.
+
+To use your desktop appearance, monitor layout and display scaling on the
+login screen, enable sharing in Pollen Settings.
 
 Home Manager writes the base Pollen and Umbriel configuration. Changes made
 in Settings take precedence over those files and survive rebuilds. Reset the
