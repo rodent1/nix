@@ -46,6 +46,35 @@
         }
 
         (lib.mkIf config.modules.desktop.enable {
+          # Umbriel requires a complete, root-owned snapshot matching the connected displays.
+          # Leave Pollen Settings in charge once the user opts into sharing.
+          systemd.services.pollen-login.preStart =
+            let
+              layout = (pkgs.formats.toml { }).generate "pollen-login-outputs.toml" {
+                display = [
+                  {
+                    name = "eDP-1";
+                    monitor = "Samsung Display Corp. 0x4171 Unknown";
+                    enabled = true;
+                    width = 2880;
+                    height = 1800;
+                    refresh_mhz = 90001;
+                    x = 0;
+                    y = 0;
+                    transform = 0;
+                    inherit (config.home-manager.users.stianrs.programs.umbriel.settings.output.eDP-1) scale;
+                  }
+                ];
+              };
+            in
+            ''
+              dir=/var/lib/pollen-login-appearance
+              if [ ! -e "$dir/appearance" ]; then
+                install -Dm644 ${layout} "$dir/outputs.toml" ||
+                  echo "Could not install the default login layout, continuing without it" >&2
+              fi
+            '';
+
           home-manager.users.stianrs = {
             programs.pollen.settings = {
               idle.behavior."lock-and-suspend" = {

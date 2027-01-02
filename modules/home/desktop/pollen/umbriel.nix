@@ -6,6 +6,9 @@
         enable = true;
 
         settings = {
+          # Our config replaces Pollen Session's profile. The theme appears after Desktop starts.
+          include.optional.files = [ "${config.xdg.configHome}/umbriel/pollen-theme.toml" ];
+
           appearance = {
             prefer_no_csd = true;
             border_width = 2;
