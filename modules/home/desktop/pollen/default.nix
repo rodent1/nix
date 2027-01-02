@@ -2,15 +2,9 @@
   internal.homeModules.desktop =
     { pkgs, ... }:
     {
-      programs.noctalia = {
-        enable = true;
-        systemd.enable = false;
-      };
+      programs.pollen.enable = true;
 
-      services = {
-        cliphist.enable = true;
-        xembed-sni-proxy.enable = true;
-      };
+      services.xembed-sni-proxy.enable = true;
 
       home.pointerCursor = {
         enable = true;

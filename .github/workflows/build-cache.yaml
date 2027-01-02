@@ -49,13 +49,11 @@ jobs:
         uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
         with:
           name: ${{ vars.CACHIX_CACHE_NAME }}
-          extraPullNames: noctalia
       - name: Configure and publish to Cachix
         if: github.event_name == 'push'
         uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
         with:
           name: ${{ vars.CACHIX_CACHE_NAME }}
-          extraPullNames: noctalia
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - name: Build host system
         env:

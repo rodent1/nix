@@ -8,8 +8,8 @@ This flake configures three `x86_64-linux` hosts and embeds Home Manager for
 
 | Host | Platform | Desktop session | Kubernetes tools | Tailscale |
 | --- | --- | --- | --- | --- |
-| [gamer](modules/hosts/gamer.nix) | Physical | Umbriel and Noctalia | Yes | Subnet router and exit node |
-| [laptop](modules/hosts/laptop.nix) | Physical | Umbriel and Noctalia | Yes | Client |
+| [gamer](modules/hosts/gamer.nix) | Physical | Pollen (Umbriel) | Yes | Subnet router and exit node |
+| [laptop](modules/hosts/laptop.nix) | Physical | Pollen (Umbriel) | Yes | Client |
 | [work](modules/hosts/work.nix) | WSL2 | None | No | Disabled |
 
 ## 🧩 Structure
@@ -42,7 +42,19 @@ session and imports the desktop bundle. WSL rejects this option when enabled.
 See the [glossary](GLOSSARY.md) for definitions.
 
 NixOS, Home Manager, and the exported packages share the same stable nixpkgs
-with local package recipes and `pkgs.unstable`.
+with local package recipes and `pkgs.unstable`. The Pollen flake builds the
+desktop session against its own pinned nixpkgs.
+
+### Pollen desktop session
+
+When changing login managers, use `nh os boot` from the configured checkout
+and reboot. Choose **Pollen** at login. The **Umbriel** entry starts the
+compositor alone. To reuse the desktop appearance and monitor layout at
+login, enable sharing in Pollen Settings.
+
+Home Manager writes the base Pollen and Umbriel configuration. Changes made
+in Settings take precedence over those files and survive rebuilds. Reset the
+affected page in Settings to restore the declarative values.
 
 ## 🚀 Bootstrap
 

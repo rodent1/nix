@@ -98,8 +98,6 @@
         (lib.mkIf config.modules.desktop.enable {
           services.razer-dock-battery.enable = true;
 
-          services.displayManager.noctalia-greeter.settings.output.name = "DP-1";
-
           home-manager.users.stianrs = {
             home.packages = with pkgs; [
               mangohud
@@ -107,7 +105,7 @@
               unstable.faugus-launcher
             ];
 
-            programs.noctalia.settings = {
+            programs.pollen.settings = {
               idle.behavior."lock-and-suspend" = {
                 enabled = false;
                 timeout = 900;
@@ -121,6 +119,7 @@
             # Workspaces are per output. HDR stays off, its default.
             programs.umbriel.settings = {
               general.xwayland_primary_output = "DP-1";
+              general.lock_output = "DP-1";
 
               output = {
                 DP-1 = {

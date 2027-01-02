@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, inputs, ... }:
 let
   desktopHome = config.internal.homeModules.desktop;
 in
@@ -12,9 +12,10 @@ in
     }:
     let
       cfg = config.modules.desktop;
+      pollen = inputs.pollen.packages.${pkgs.stdenv.hostPlatform.system};
     in
     {
-      options.modules.desktop.enable = lib.mkEnableOption "the Umbriel and Noctalia desktop session";
+      options.modules.desktop.enable = lib.mkEnableOption "the Pollen desktop session";
 
       config = lib.mkMerge [
         {
@@ -30,29 +31,41 @@ in
           # so its Home Manager modules need no guard of their own.
           home-manager.users.stianrs.imports = [ desktopHome ];
 
-          environment.systemPackages =
-            # Noctalia Greeter discovers NixOS sessions through the system profile.
-            config.services.displayManager.sessionPackages
-            # Enchant finds these through XDG_DATA_DIRS; Firefox only through DICPATH.
-            ++ (with pkgs.hunspellDicts; [
-              en_GB-ise
-              nb_NO
-            ]);
+          environment.systemPackages = [
+            pollen.pollen-session
+            pollen.pollen-desktop
+            pollen.pollen-settings
+            pollen.luciole
+          ]
+          # Enchant finds these through XDG_DATA_DIRS; Firefox only through DICPATH.
+          ++ (with pkgs.hunspellDicts; [
+            en_GB-ise
+            nb_NO
+          ]);
 
           # Set through PAM so apps launched by the compositor inherit it, not just shells.
           environment.sessionVariables.DICPATH = "/run/current-system/sw/share/hunspell";
 
-          programs = {
-            umbriel.enable = true;
-
-            noctalia = {
-              enable = true;
-              recommendedServices.enable = true;
-            };
+          programs.umbriel = {
+            enable = true;
+            package = pollen.umbriel;
+            portalPackage = pollen.xdg-desktop-portal-umbriel;
           };
 
-          # Umbriel's preferred backends do not implement the Secret portal.
-          xdg.portal.config.umbriel."org.freedesktop.impl.portal.Secret" = "gnome-keyring";
+          # Pollen Session starts the shell and Polkit agent once Umbriel is ready.
+          systemd.packages = [ pollen.pollen-session ];
+          xdg.portal = {
+            configPackages = [ pollen.pollen-session ];
+            # Umbriel's preferred backends do not implement the Secret portal.
+            config.umbriel."org.freedesktop.impl.portal.Secret" = "gnome-keyring";
+            extraPortals = [
+              pollen.pollen-desktop
+              pollen.luciole
+            ];
+          };
+
+          hardware.graphics.enable = true;
+          hardware.bluetooth.enable = true;
 
           fonts.enableDefaultPackages = true;
           fonts.fontconfig = {
@@ -84,26 +97,11 @@ in
             gnome.gnome-keyring.enable = true;
 
             displayManager = {
-              noctalia-greeter = {
+              defaultSession = "pollen";
+              sessionPackages = [ pollen.pollen-session ];
+              pollen-login = {
                 enable = true;
-                # Let Noctalia sync its appearance and monitor layout to the
-                # greeter without an administrator prompt.
-                passwordlessSyncUsers = [ "stianrs" ];
-                settings = {
-                  session.default = "Umbriel";
-                  user.default = "stianrs";
-
-                  cursor = {
-                    theme = "Adwaita";
-                    size = 24;
-                  };
-
-                  keyboard = {
-                    inherit (config.services.xserver.xkb) layout variant;
-                  };
-
-                  idle.timeout = 300;
-                };
+                keyring = "gnome";
               };
             };
 
@@ -121,11 +119,22 @@ in
 
             gvfs.enable = true;
             tumbler.enable = true;
+            udisks2.enable = true;
             upower.enable = true;
+            power-profiles-daemon.enable = lib.mkIf (!config.services.tuned.enable) true;
           };
 
           security.rtkit.enable = true;
-          security.pam.services.greetd.enableGnomeKeyring = true;
+          # Let stianrs share appearance and display layout with the greeter.
+          security.polkit.extraConfig = ''
+            polkit.addRule(function(action, subject) {
+              if (subject.local && subject.active && subject.user === "stianrs" &&
+                  (action.id === "dev.noctalia.pollen.greeter.configure" ||
+                   action.id === "dev.noctalia.pollen.greeter.disable")) {
+                return polkit.Result.YES;
+              }
+            });
+          '';
         })
       ];
     };

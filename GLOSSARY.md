@@ -49,7 +49,7 @@ _Avoid_: credential, key file
 ## Desktop
 
 **Desktop session**:
-The graphical Umbriel and Noctalia environment. A host selects it as a whole and has either all of it or none of it.
+The Pollen session running on the Umbriel compositor. A host selects it as a whole and has either all of it or none of it.
 _Avoid_: desktop environment, DE, GUI
 
 **Desktop app**:

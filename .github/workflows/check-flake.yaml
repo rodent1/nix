@@ -25,5 +25,4 @@ jobs:
       - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
         with:
           name: ${{ vars.CACHIX_CACHE_NAME }}
-          extraPullNames: noctalia
       - run: nix flake check

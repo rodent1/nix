@@ -47,7 +47,7 @@
 
         (lib.mkIf config.modules.desktop.enable {
           home-manager.users.stianrs = {
-            programs.noctalia.settings = {
+            programs.pollen.settings = {
               idle.behavior."lock-and-suspend" = {
                 enabled = true;
                 timeout = 900;
