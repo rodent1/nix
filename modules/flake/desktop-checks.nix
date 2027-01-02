@@ -21,7 +21,6 @@ let
       system.services.displayManager.pollen-login.enable
       home.programs.pollen.enable
       home.programs.umbriel.enable
-      home.services.xembed-sni-proxy.enable
     ];
 
   # Both profiles must use the same desktop and compositor, including

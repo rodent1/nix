@@ -4,8 +4,6 @@
     {
       programs.pollen.enable = true;
 
-      services.xembed-sni-proxy.enable = true;
-
       home.pointerCursor = {
         enable = true;
         package = pkgs.adwaita-icon-theme;
