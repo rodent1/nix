@@ -51,6 +51,9 @@ in
             };
           };
 
+          # Umbriel's preferred backends do not implement the Secret portal.
+          xdg.portal.config.umbriel."org.freedesktop.impl.portal.Secret" = "gnome-keyring";
+
           fonts.enableDefaultPackages = true;
           fonts.fontconfig = {
             enable = true;
@@ -77,7 +80,7 @@ in
           ];
 
           services = {
-            # Register the Secret Service and its unlock prompt with D-Bus.
+            # PAM unlocks the keyring and Umbriel runs its XDG autostart entries.
             gnome.gnome-keyring.enable = true;
 
             displayManager = {
@@ -110,10 +113,6 @@ in
               alsa.support32Bit = true;
               pulse.enable = true;
             };
-
-            # Desktop apps autostart through Umbriel's general.autostart, so
-            # XDG autostart entries would start them, and the keyring, twice.
-            # xserver.desktopManager.runXdgAutostartIfNone = false;
 
             xserver.xkb = {
               layout = "no";
