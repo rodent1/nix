@@ -1,6 +1,6 @@
 {
   internal.homeModules.desktop = { config, ... }: {
-    programs.noctalia.settings = {
+    programs.pollen.settings = {
       bar.default = {
         start = [
           "workspaces"

@@ -24,11 +24,6 @@
           publicKey = "rodent1.cachix.org-1:iM76vQ3wmww8gwBdPIoHIoFIem83qv6v0gxytvHA3lk=";
           priority = 4;
         }
-        {
-          url = "https://noctalia.cachix.org";
-          publicKey = "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=";
-          priority = 5;
-        }
       ];
     in
     {

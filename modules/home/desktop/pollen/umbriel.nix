@@ -6,7 +6,8 @@
         enable = true;
 
         settings = {
-          general.autostart = [ "noctalia" ];
+          # Our config replaces Pollen Session's profile. The theme appears after Desktop starts.
+          include.optional.files = [ "${config.xdg.configHome}/umbriel/pollen-theme.toml" ];
 
           appearance = {
             prefer_no_csd = true;
@@ -66,16 +67,16 @@
 
           layer_rule = [
             {
-              match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$";
+              match.namespace = "^pollen-(bar-[^\"]+|notification|panel|attached-panel|osd|desktop-widget-[^\"]*)$";
               blur = true;
               blur_ignore_alpha = 0.6;
               blur_popups = true;
             }
-            # Panels, the dock, notifications and OSDs open over windows, so they
+            # Panels, notifications and OSDs open over windows, so they
             # blur the live content behind them. The bar and desktop widgets sit on
             # the wallpaper and keep the cached wallpaper blur.
             {
-              match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$";
+              match.namespace = "^pollen-(notification|panel|attached-panel|osd)$";
               blur_optimized = false;
             }
           ];
@@ -119,7 +120,7 @@
               default_pinned = true;
             }
             {
-              match.app_id = "^dev\\.noctalia\\.Noctalia$";
+              match.app_id = "^dev\\.noctalia\\.Pollen\\.Settings$";
               default_floating = true;
               default_floating_size_px = {
                 width = 1020;

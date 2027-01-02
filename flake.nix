@@ -20,13 +20,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    umbriel = {
-      url = "github:noctalia-dev/umbriel/cachix";
-    };
-
-    noctalia = {
-      url = "github:noctalia-dev/noctalia/cachix";
-    };
+    pollen.url = "github:noctalia-dev/pollen";
 
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
@@ -50,11 +44,6 @@
 
     razer-dock-battery = {
       url = "github:rodent1/razer-dock-battery";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    luciole = {
-      url = "github:noctalia-dev/luciole/cachix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

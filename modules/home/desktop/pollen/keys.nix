@@ -2,7 +2,7 @@
   internal.homeModules.desktop =
     { lib, ... }:
     let
-      ipc = "noctalia msg ";
+      ipc = "pollen-msg ";
 
       once = action: {
         inherit action;
@@ -37,20 +37,20 @@
         # Media, volume and brightness keys
         "XF86AudioRaiseVolume" = whenLocked "spawn ${ipc}volume-up";
         "XF86AudioLowerVolume" = whenLocked "spawn ${ipc}volume-down";
-        "XF86AudioMute" = whenLocked "spawn ${ipc}volume-mute" // {
+        "XF86AudioMute" = whenLocked "spawn ${ipc}volume-mute-toggle" // {
           repeat = false;
         };
-        "XF86AudioPlay" = whenLocked "spawn ${ipc}media toggle" // {
+        "XF86AudioPlay" = whenLocked "spawn ${ipc}media-toggle" // {
           repeat = false;
         };
-        "XF86AudioNext" = whenLocked "spawn ${ipc}media next";
-        "XF86AudioPrev" = whenLocked "spawn ${ipc}media previous";
+        "XF86AudioNext" = whenLocked "spawn ${ipc}media-next";
+        "XF86AudioPrev" = whenLocked "spawn ${ipc}media-previous";
         "XF86MonBrightnessUp" = whenLocked "spawn ${ipc}brightness-up";
         "XF86MonBrightnessDown" = whenLocked "spawn ${ipc}brightness-down";
 
         # Focus and movement
-        "Alt+Tab" = "spawn ${ipc}window-switcher hold all";
-        "Alt+Shift+Tab" = "spawn ${ipc}window-switcher hold all reverse";
+        "Alt+Tab" = "window-switcher-hold all";
+        "Alt+Shift+Tab" = "window-switcher-hold all reverse";
         "Mod+Left" = "window-focus-left";
         "Mod+Down" = "window-focus-down";
         "Mod+Up" = "window-focus-up";
